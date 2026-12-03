@@ -1,0 +1,3942 @@
+:root {
+  --ink: #163448;
+  --muted: #456175;
+  --accent: #105d68;
+  --glass: rgba(255, 255, 255, .62);
+  --shadow: 0 2px 6px #16344809, 0 16px 40px -20px #33556945;
+  --motion-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+.stApp {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: visible;
+  color: var(--ink);
+  color-scheme: light;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  background:
+    radial-gradient(ellipse at 10% 4%, #c7def5aa, transparent 48%),
+    radial-gradient(ellipse at 92% 58%, #bfebe633, transparent 50%),
+    linear-gradient(145deg, #dcebfa, #edf5fd 51%, #d8f3ee);
+}
+
+[data-testid="stAppViewContainer"] {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 10% 4%, #c7defa 0%, transparent 46%),
+    radial-gradient(ellipse at 92% 58%, #c7eee3 0%, transparent 48%),
+    linear-gradient(145deg, #dcebfa, #edf5fd 51%, #d8f3ee) !important;
+}
+
+[data-testid="stHeader"], #MainMenu, footer { display: none; }
+.stApp .stMainBlockContainer {
+  width: 93%;
+  max-width: 1184px;
+  margin: auto;
+  padding: 32px 0 72px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 720;
+  font-size: 24px;
+  letter-spacing: -.04em;
+}
+.link-mark {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 13px;
+  background: var(--accent);
+  box-shadow: var(--shadow);
+}
+.link-mark::before, .link-mark::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 12px;
+  border: 2px solid white;
+  border-radius: 12px;
+  transform: rotate(-45deg);
+  left: 7px;
+  top: 19px;
+  box-sizing: border-box;
+}
+.link-mark::after { left: 15px; top: 10px; }
+.brand small {
+  margin-left: auto;
+  padding: 5px 14px;
+  border-radius: 99px;
+  background: #ffffff94;
+  border: 1px solid #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--accent);
+}
+.descriptor {
+  padding-left: 16px;
+  border-left: 1px solid #a9c1cc;
+  color: var(--muted);
+  font: 500 14px/1.4 system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+/* Frosted segmented navigation */
+.stApp [data-testid="stSegmentedControl"] {
+  width: max-content;
+  max-width: 100%;
+  margin: 20px 0 28px;
+  padding: 4px;
+  border: 1px solid #ffffffc2;
+  border-radius: 17px;
+  background: #ffffff68;
+  box-shadow: inset 0 1px #fff8, 0 8px 22px #33556912;
+  backdrop-filter: blur(20px) saturate(170%);
+}
+.stApp [data-testid="stSegmentedControl"] button {
+  min-height: 40px;
+  padding: 7px 16px;
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  color: var(--muted);
+  background: transparent !important;
+  font-weight: 600;
+  transition: color .25s ease, background .3s var(--motion-ease), box-shadow .3s var(--motion-ease), transform .3s var(--motion-ease);
+}
+.stApp [data-testid="stSegmentedControl"] button[aria-pressed="true"] {
+  color: var(--accent) !important;
+  background: #ffffffed !important;
+  box-shadow: 0 2px 9px #34536020, inset 0 1px #fff;
+}
+.stApp [data-testid="stSegmentedControl"] button:hover { color: var(--accent); }
+.stApp [data-testid="stSegmentedControl"] button:active { transform: scale(.975); }
+
+.stApp h1, .stApp h2, .stApp h3 {
+  color: var(--ink);
+  font-family: inherit;
+  text-wrap: balance;
+}
+.stApp h1 {
+  padding: 16px 0 0;
+  font-size: clamp(34px, 4vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -.055em;
+}
+.stApp h1.demo-head {
+  margin-top: 8px;
+  font-size: clamp(36px, 4.4vw, 66px);
+  letter-spacing: -.052em;
+}
+.demo-head em {
+  color: #216967;
+  font: italic 1.02em/1 Georgia, serif;
+  letter-spacing: -.055em;
+}
+.stApp h2 { letter-spacing: -.035em; }
+.stApp h3 {
+  font-size: clamp(22px, 2vw, 29px);
+  letter-spacing: -.035em;
+}
+.stApp p {
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.58;
+}
+.stApp [data-testid="stWidgetLabel"] p,
+.stApp [data-testid="stCaptionContainer"] p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Glass surfaces */
+.st-key-workspace,
+[class*="st-key-gallery-"] [class*="st-key-rank"],
+.stApp [data-testid="stAlertContainer"],
+.stApp table {
+  border: 1px solid #ffffffb3 !important;
+  border-top-color: white !important;
+  border-left-color: white !important;
+  border-radius: 20px;
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+.stApp .st-key-workspace {
+  margin: 12px 0 20px;
+  padding: clamp(18px, 2.4vw, 32px);
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: inset 0 1px 0 white, inset 1px 0 0 #fff9, 0 18px 48px -26px #39707866;
+}
+.st-key-workspace [data-testid="stImage"],
+[class*="st-key-gallery-"] [data-testid="stImage"] { width: 100%; }
+.st-key-workspace img,
+[class*="st-key-gallery-"] img {
+  display: block;
+  width: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #e5eeef;
+}
+.st-key-workspace img { height: clamp(235px, 23vw, 320px); }
+.st-key-workspace [data-baseweb="select"] > div {
+  min-height: 48px;
+  border: 1px solid #8ca6af;
+  border-radius: 12px;
+  background: rgba(255,255,255,.87);
+}
+.image-label, .scoreline {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.image-label span, .scoreline { color: #405b69; font-size: 14px; }
+.image-label span { padding: 3px 10px; border-radius: 20px; background: #e1eeef; }
+.scoreline { flex-wrap: wrap; }
+.scoreline b { color: var(--ink); font-size: 16px; }
+
+.stApp .stButton button {
+  min-height: 48px;
+  padding: 8px 20px;
+  border: 1px solid #8ca6af;
+  border-radius: 12px;
+  color: var(--ink);
+  background: #ffffffb3;
+  font-weight: 650;
+  transition: transform .2s var(--motion-ease), box-shadow .25s, filter .2s;
+}
+.stApp .stButton button[kind="primary"] {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.stApp .stButton button[kind="primary"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, #ffffff36 50%, transparent 70%);
+  transform: translate3d(-120%, 0, 0);
+  transition: transform .55s var(--motion-ease);
+}
+.stApp .stButton button[kind="primary"]:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 8px 20px #105d6838;
+  filter: brightness(1.04);
+  background: #074953;
+}
+.stApp .stButton button[kind="primary"]:hover::after { transform: translate3d(120%, 0, 0); }
+.stApp .stButton button:active { transform: scale(.98); }
+.stApp :focus-visible { outline: 3px solid #176d98 !important; outline-offset: 2px; }
+
+/* Result gallery: use substring selectors because the Streamlit key includes a UUID. */
+[class*="st-key-gallery-"] [data-testid="stHorizontalBlock"] {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+[class*="st-key-gallery-"] [data-testid="stColumn"] { width: 100%; min-width: 0; }
+[class*="st-key-gallery-"] [class*="st-key-rank"] {
+  padding: 14px;
+  gap: 10px;
+  transition: transform .42s var(--motion-ease), box-shadow .42s, border-color .3s;
+}
+[class*="st-key-gallery-"] img { height: auto; aspect-ratio: 4 / 3; }
+.st-key-rank1 { border-color: #79aaa9 !important; }
+.st-key-rank1 strong { color: var(--accent); }
+[class*="st-key-gallery-"] .st-key-rank2 { animation-delay: 90ms; }
+[class*="st-key-gallery-"] .st-key-rank3 { animation-delay: 180ms; }
+[class*="st-key-gallery-"] .st-key-rank4 { animation-delay: 270ms; }
+[class*="st-key-gallery-"] .st-key-rank5 { animation-delay: 360ms; }
+
+/* Evaluation spacing: every glass panel is a separate surface with deliberate whitespace. */
+.protocol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: 10px 0 26px;
+}
+.protocol section,
+.metric-group,
+.editorial,
+.st-key-baseline,
+.protocol section { min-height: 150px; }
+.protocol section:first-child { background: #e5f4f1a8; }
+.stApp .protocol h3,
+.stApp .metric-group h3,
+.stApp .editorial h3 { margin: 0 0 8px; padding: 0; }
+.protocol p, .metric-group p, .editorial p { margin: 0; color: #345268; }
+.metric-group { margin: 0 0 24px; }
+.metric-group > p { max-width: 80ch; }
+.metric-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.2vw, 30px);
+  margin-top: 24px;
+}
+.metric {
+  min-width: 0;
+  min-height: 112px;
+  padding: 2px 16px 2px 16px;
+  border-left: 3px solid #a2c9c3;
+}
+.metric h4 {
+  margin: 0 0 14px;
+  padding: 0;
+  color: #4d6879;
+  font-size: 14px;
+  font-weight: 650;
+}
+.metric strong {
+  display: block;
+  margin: 0;
+  color: #185c62;
+  font-size: clamp(29px, 3.3vw, 46px);
+  line-height: 1.18;
+  letter-spacing: -.045em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.metric span {
+  display: block;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.evaluation-explanation {
+  margin: 2px 0 26px !important;
+  max-width: 100ch;
+  color: #345268 !important;
+  line-height: 1.65 !important;
+}
+
+/* Evaluation panels use individually keyed containers so they stagger on re-entry. */
+.baseline-bars { display: grid; gap: 16px; margin: 14px 0 8px; }
+.bar {
+  display: grid;
+  grid-template-columns: minmax(82px, 1fr) minmax(120px, 5fr) 5em;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink);
+  font-size: 14px;
+}
+.bar-track { height: 14px; overflow: hidden; border-radius: 6px; background: #dce7e9; }
+.bar-track i {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: #7797a6;
+  transition: width .12s linear;
+}
+.bar-primary .bar-track i { background: #156b71; }
+.bar strong { text-align: right; font-variant-numeric: tabular-nums; }
+.paired-table-wrap { width: 100%; overflow-x: auto; margin: 10px 0 8px; }
+.stApp table.paired-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 0 !important;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff45;
+  box-shadow: none;
+}
+.paired-table th, .paired-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid #ffffffb0;
+  text-align: left;
+  font-size: 14px;
+}
+.paired-table th { color: #456175; font-weight: 700; background: #ffffff50; }
+.paired-table td { color: #163448; }
+.paired-table tbody tr:last-child td { border-bottom: 0; }
+.paired-value { font-weight: 700; color: #185c62 !important; font-variant-numeric: tabular-nums; }
+
+.editorial {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 40px;
+  margin-top: 14px;
+}
+.editorial header {
+  grid-column: 1 / -1;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #b8cdd6;
+}
+.editorial header p { max-width: 75ch; font-size: 18px; }
+.editorial h2 {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font: 500 clamp(28px, 3vw, 40px)/1.15 Georgia, serif;
+}
+
+/* Motion: keyed page wrappers are replaced only on a true section change. */
+@keyframes page-float-in {
+  from { opacity: 0; transform: translate3d(0, 24px, 0) scale(.985); filter: blur(2px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+}
+@keyframes panel-float-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(.99); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes result-enter {
+  from { opacity: 0; transform: translate3d(0, 16px, 0) scale(.975); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes glass-sheen {
+  from { transform: translate3d(-110%, 0, 0); }
+  to { transform: translate3d(110%, 0, 0); }
+}
+
+/* Subtle moving light in the background; decorative layers never intercept clicks. */
+.stApp::before, .stApp::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(72px);
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+}
+.stApp::before {
+  top: 4vh;
+  left: -16vw;
+  width: 42vw;
+  height: 42vw;
+  background: radial-gradient(circle, #ffffff83 0%, #a9d4f557 42%, transparent 72%);
+  animation: ambient-drift-a 34s ease-in-out infinite alternate;
+}
+.stApp::after {
+  top: 32vh;
+  right: -19vw;
+  width: 48vw;
+  height: 48vw;
+  background: radial-gradient(circle, #c6f1e379 0%, #d3eafa50 48%, transparent 72%);
+  animation: ambient-drift-b 43s ease-in-out infinite alternate;
+}
+@keyframes ambient-drift-a {
+  from { transform: translate3d(0, 0, 0); opacity: .7; }
+  to { transform: translate3d(10vw, 7vh, 0); opacity: 1; }
+}
+@keyframes ambient-drift-b {
+  from { transform: translate3d(0, 0, 0); opacity: .72; }
+  to { transform: translate3d(-9vw, -6vh, 0); opacity: 1; }
+}
+
+.stApp .st-key-workspace::after,
+.metric-group::after,
+.protocol section::after,
+.editorial::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(110deg, transparent 28%, #ffffff00 40%, #ffffff7a 50%, #ffffff00 60%, transparent 72%);
+  transform: translate3d(-110%, 0, 0);
+  animation: glass-sheen 1.15s .55s var(--motion-ease) both;
+}
+
+@media (hover: hover) {
+  .st-key-workspace:hover {
+    box-shadow: inset 0 1px white, inset 1px 0 #fff9, 0 22px 54px -24px #39707870;
+  }
+  [class*="st-key-gallery-"] [class*="st-key-rank"]:hover {
+    transform: translateY(-4px) scale(1.008);
+    box-shadow: 0 15px 34px -18px #33556966;
+  }
+  [class*="st-key-gallery-"] [data-testid="stImage"]:hover img { transform: scale(1.025); }
+  .metric-group:hover,
+  .editorial:hover,
+  .protocol section:hover {
+    box-shadow: inset 1px 1px #fff9, 0 18px 42px -20px #33556955;
+    transition: box-shadow .4s var(--motion-ease);
+  }
+}
+.stApp [data-testid="stSpinner"] {
+  padding: 14px 18px;
+  border: 1px solid #ffffffc9;
+  border-radius: 16px;
+  background: #ffffffa8;
+  backdrop-filter: blur(20px) saturate(170%);
+}
+.stApp [data-testid="stSpinner"] svg { animation: spinner-turn .9s linear infinite; }
+@keyframes spinner-turn { to { transform: rotate(360deg); } }
+
+@media (max-width: 960px) {
+  [class*="st-key-gallery-"] [data-testid="stHorizontalBlock"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .stApp .stMainBlockContainer { width: 92%; padding-top: 16px; }
+  .brand { flex-wrap: wrap; gap: 8px; }
+  .descriptor { order: 3; flex-basis: 100%; padding: 0; border: 0; font-size: 14px; }
+  .brand small { margin-left: auto; }
+  .stApp [data-testid="stSegmentedControl"] { width: 100%; margin: 16px 0 22px; }
+  .stApp [data-testid="stSegmentedControl"] button { flex: 1 1 auto; padding: 7px 8px; font-size: 13px; }
+  .st-key-workspace [data-testid="stHorizontalBlock"] { flex-direction: column; gap: 14px; }
+  .st-key-workspace [data-testid="stColumn"] { width: 100%; flex: auto; }
+  .st-key-workspace img { height: clamp(150px, 24vh, 220px); }
+  [class*="st-key-gallery-"] [data-testid="stHorizontalBlock"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [class*="st-key-gallery-"] [class*="st-key-rank"] { padding: 10px; }
+  .protocol, .editorial { grid-template-columns: 1fr; gap: 16px; }
+  .protocol section, .metric-group, .editorial,
+    .metric-row { grid-template-columns: 1fr; gap: 18px; margin-top: 20px; }
+  .metric { min-height: 0; padding: 0 12px; }
+  .metric h4 { margin-bottom: 8px; }
+  .metric strong { font-size: 34px; }
+  .metric span { margin-top: 5px; }
+  .bar { grid-template-columns: 76px minmax(60px, 1fr) 4.7em; gap: 8px; font-size: 12px; }
+  .paired-table th, .paired-table td { padding: 10px 8px; font-size: 12px; }
+}
+
+
+
+
+/* Stable, directly rendered metric animations (Streamlit st.html). */
+.evaluation-dashboard { display: grid; gap: 26px; color: var(--ink); }
+.evaluation-dashboard .protocol { margin: 0; animation-delay: 70ms; }
+.evaluation-dashboard .micro-panel { animation-delay: 140ms; }
+.evaluation-dashboard .macro-panel { animation-delay: 230ms; }
+.evaluation-dashboard .evaluation-explanation { animation-delay: 300ms; }
+.evaluation-dashboard .baseline-panel { animation-delay: 370ms; }
+.evaluation-dashboard .paired-panel { animation-delay: 450ms; }
+.evaluation-dashboard .metric-group { margin: 0; }
+.evaluation-dashboard .metric-row { gap: clamp(22px, 2.4vw, 34px); margin-top: 26px; }
+.evaluation-dashboard .metric { padding: 4px 18px; min-height: 122px; }
+.evaluation-dashboard .metric h4 { margin-bottom: 16px; }
+.evaluation-dashboard .metric span { margin-top: 10px; }
+.evaluation-dashboard .evaluation-explanation { margin: 0 !important; }
+.evaluation-dashboard .baseline-panel,
+.evaluation-dashboard .paired-panel,
+.evaluation-dashboard .baseline-panel > p,
+.evaluation-dashboard .paired-panel > p { margin: 8px 0 0; }
+.evaluation-dashboard .baseline-bars { gap: 18px; margin: 22px 0 12px; }
+.evaluation-dashboard .bar { gap: 16px; }
+.evaluation-dashboard .bar-track { height: 16px; }
+.evaluation-dashboard .bar-fill { transition: none !important; }
+.evaluation-dashboard .paired-table-wrap { margin: 22px 0 12px; }
+.evaluation-dashboard .panel-caption { color: var(--muted) !important; font-size: 13px !important; }
+.count-up { font-variant-numeric: tabular-nums; }
+
+@keyframes panel-float-in {
+  from { opacity: 0; transform: translate3d(0, 22px, 0) scale(.99); filter: blur(1.5px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+}
+
+@media (max-width: 700px) {
+  .evaluation-dashboard { gap: 18px; }
+  .evaluation-dashboard .protocol { gap: 16px; }
+  .evaluation-dashboard .metric-row { gap: 18px; margin-top: 20px; }
+  .evaluation-dashboard .metric { min-height: 0; padding: 4px 12px; }
+  .evaluation-dashboard .metric h4 { margin-bottom: 8px; }
+  .evaluation-dashboard .metric span { margin-top: 6px; }
+  .evaluation-dashboard .bar { grid-template-columns: 76px minmax(60px, 1fr) 4.7em; gap: 8px; }
+  .evaluation-dashboard .paired-table th, .evaluation-dashboard .paired-table td { padding: 10px 8px; font-size: 12px; }
+}
+
+
+
+/* -------------------------------------------------------------------------
+   LesionLink refinement: clearer hierarchy, more breathing room, and a
+   one-shot scan sweep tied to a real Find Similar Images action.
+   ------------------------------------------------------------------------- */
+:root {
+  --ink: #15364a;
+  --muted: #496779;
+  --accent: #126a73;
+  --accent-deep: #0d5662;
+  --glass: rgba(255,255,255,.68);
+  --shadow: 0 18px 48px -28px rgba(32,75,91,.36), 0 3px 12px rgba(32,75,91,.07);
+}
+
+/* Give the design enough canvas on modern desktop displays. */
+.stApp .stMainBlockContainer,
+.stApp [data-testid="stMainBlockContainer"],
+.stApp .block-container {
+  width: min(94vw, 1440px) !important;
+  max-width: 1440px !important;
+  padding-left: clamp(18px, 2.4vw, 38px) !important;
+  padding-right: clamp(18px, 2.4vw, 38px) !important;
+  padding-top: 28px !important;
+  padding-bottom: 76px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Robust navigation styling for both Streamlit tabs and segmented control. */
+.stApp [data-testid="stSegmentedControl"] {
+  width: max-content;
+  max-width: 100%;
+  margin: 18px 0 30px;
+  padding: 5px;
+  border: 1px solid rgba(255,255,255,.88) !important;
+  border-radius: 17px;
+  background: rgba(255,255,255,.64) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.9), 0 8px 24px rgba(39,83,99,.10);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+.stApp [data-testid="stSegmentedControl"] button {
+  min-height: 42px;
+  padding: 8px 18px;
+  border: 0 !important;
+  border-radius: 12px !important;
+  color: #35596b !important;
+  background: transparent !important;
+  font-weight: 650;
+  transition: background .32s var(--motion-ease), color .32s ease, transform .32s var(--motion-ease), box-shadow .32s ease;
+}
+.stApp [data-testid="stSegmentedControl"] button[aria-pressed="true"] {
+  color: #0e5863 !important;
+  background: rgba(255,255,255,.96) !important;
+  box-shadow: 0 2px 10px rgba(29,73,91,.15), inset 0 1px rgba(255,255,255,.95);
+}
+.stApp [data-testid="stTabs"] [role="tablist"] {
+  width: max-content;
+  max-width: 100%;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid rgba(255,255,255,.88) !important;
+  border-radius: 17px;
+  background: rgba(255,255,255,.64) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.9), 0 8px 24px rgba(39,83,99,.10);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+.stApp [data-testid="stTabs"] [role="tab"] {
+  min-height: 40px;
+  padding: 7px 16px;
+  border-radius: 12px;
+  color: #35596b !important;
+  background: transparent !important;
+}
+.stApp [data-testid="stTabs"] [role="tab"][aria-selected="true"] {
+  color: #0e5863 !important;
+  background: rgba(255,255,255,.96) !important;
+  box-shadow: 0 2px 10px rgba(29,73,91,.15);
+}
+.stApp [data-testid="stTabs"] [role="tab"] p { color: inherit !important; font-weight: 650; }
+.stApp [data-testid="stTabs"] [data-baseweb="tab-highlight"],
+.stApp [data-testid="stTabs"] [data-baseweb="tab-border"] { display: none !important; }
+
+/* Hero and workspace hierarchy. */
+.hero-kicker, .workspace-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #477083;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+.hero-kicker { margin: 10px 0 2px; }
+.hero-kicker-dot, .privacy-dot, .scan-status-light {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: #2a9690;
+  box-shadow: 0 0 0 4px rgba(42,150,144,.12);
+}
+.stApp h1.demo-head {
+  max-width: 1100px;
+  margin: 8px 0 8px !important;
+  padding: 0 !important;
+  font-size: clamp(42px, 4.8vw, 72px) !important;
+  line-height: 1.04 !important;
+  letter-spacing: -.06em !important;
+}
+.hero-subtitle {
+  max-width: 72ch;
+  margin: 0 0 22px !important;
+  color: #466578 !important;
+  font-size: clamp(15px, 1.2vw, 18px) !important;
+}
+.st-key-workspace {
+  margin: 22px 0 34px !important;
+  padding: clamp(22px, 3vw, 40px) !important;
+  border: 1px solid rgba(255,255,255,.9) !important;
+  border-radius: 28px !important;
+  background: rgba(255,255,255,.66) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.95), 0 24px 70px -38px rgba(35,87,105,.42) !important;
+  backdrop-filter: blur(28px) saturate(185%);
+}
+.st-key-workspace [data-testid="stHorizontalBlock"] { gap: clamp(24px, 3.2vw, 48px) !important; }
+.st-key-workspace [data-testid="stImage"] { border-radius: 20px; overflow: hidden; }
+.st-key-workspace img {
+  height: clamp(300px, 30vw, 430px) !important;
+  object-fit: contain !important;
+  border-radius: 18px !important;
+  background: linear-gradient(140deg, #e4eff0, #f2f7f6) !important;
+}
+.st-key-workspace [data-testid="stImage"] > div { border-radius: 18px; }
+.st-key-workspace h3 { margin: 4px 0 18px !important; font-size: clamp(25px, 2.3vw, 32px) !important; }
+.image-label { margin: 0 0 10px; color: #24495d; font-size: 14px; }
+.image-label b { font-weight: 750; }
+.image-label span { color: #3e7179; background: rgba(215,239,235,.9); padding: 5px 12px; }
+.workspace-eyebrow { margin: 0 0 12px; font-size: 10px; }
+.control-description { margin: 14px 0 20px !important; color: #4b6879 !important; font-size: 15px !important; line-height: 1.65 !important; }
+.privacy-note { display:flex; align-items:center; gap:9px; margin-top:13px; color:#567283; font-size:12px; }
+.privacy-dot { width:6px; height:6px; flex-basis:6px; box-shadow:none; }
+
+/* Fix dark/low-contrast Streamlit controls observed in the user's screenshot. */
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div,
+.stApp [data-baseweb="select"] > div {
+  min-height: 50px;
+  color: #18394c !important;
+  border: 1px solid rgba(86,125,140,.34) !important;
+  border-radius: 14px !important;
+  background: rgba(255,255,255,.94) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.95), 0 3px 10px rgba(36,79,96,.05);
+}
+.stApp [data-baseweb="select"] *, .stApp [data-testid="stSelectbox"] * { color: #18394c !important; }
+.stApp [data-testid="stBaseButton-primary"],
+.stApp button[data-testid="stBaseButton-primary"],
+.stApp .stButton button[kind="primary"] {
+  min-height: 54px !important;
+  border: 1px solid #0f6872 !important;
+  border-radius: 15px !important;
+  color: #fff !important;
+  background: linear-gradient(135deg, #147b82, #105d68) !important;
+  box-shadow: 0 9px 22px rgba(16,93,104,.22), inset 0 1px rgba(255,255,255,.20);
+  font-size: 15px !important;
+  font-weight: 750 !important;
+  letter-spacing: .01em;
+  transition: transform .28s var(--motion-ease), box-shadow .28s ease, filter .28s ease;
+}
+.stApp [data-testid="stBaseButton-primary"] *,
+.stApp button[data-testid="stBaseButton-primary"] * { color: #fff !important; }
+.stApp [data-testid="stBaseButton-primary"]:hover,
+.stApp button[data-testid="stBaseButton-primary"]:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 13px 28px rgba(16,93,104,.27), inset 0 1px rgba(255,255,255,.2);
+}
+
+/* Result gallery: larger cards, clear rank labels, and generous gutters. */
+.results-heading { display:flex; align-items:end; justify-content:space-between; gap:18px; margin: 8px 0 4px; }
+.results-heading h2 { margin: 4px 0 0; color:var(--ink); font-size:clamp(25px,2.2vw,34px); letter-spacing:-.04em; }
+.results-count { padding:7px 13px; border:1px solid rgba(255,255,255,.9); border-radius:99px; color:#286a71; background:rgba(255,255,255,.56); font-size:12px; font-weight:700; }
+.results-explainer { margin: 0 0 18px !important; color:#4a6879 !important; font-size:14px !important; }
+[class*="st-key-gallery-"] [data-testid="stHorizontalBlock"] { gap:18px !important; }
+[class*="st-key-gallery-"] [class*="st-key-rank"] {
+  min-height: 100%;
+  padding: 16px !important;
+  border:1px solid rgba(255,255,255,.9) !important;
+  border-radius:20px !important;
+  background:rgba(255,255,255,.72) !important;
+  box-shadow:0 12px 34px -23px rgba(32,75,91,.38),inset 0 1px rgba(255,255,255,.95);
+  backdrop-filter:blur(22px) saturate(175%);
+}
+[class*="st-key-gallery-"] [class*="st-key-rank"] img { height:auto !important; aspect-ratio:4/3; object-fit:contain !important; background:#edf3f3; border-radius:13px; }
+.rank-heading { display:flex; justify-content:space-between; align-items:center; gap:6px; min-height:25px; margin-bottom:9px; color:#4f6e7e; font-size:11px; font-weight:800; letter-spacing:.08em; }
+.rank-heading b { padding:4px 7px; border-radius:6px; color:#0e6570; background:#d9f0ec; font-size:9px; letter-spacing:.05em; }
+.st-key-rank1 { border-color:rgba(37,133,132,.48) !important; box-shadow:0 15px 38px -24px rgba(16,104,110,.45),inset 0 1px white !important; }
+.scoreline { margin-top:10px; padding-top:9px; border-top:1px solid rgba(115,151,162,.18); color:#567181; font-size:12px; }
+.scoreline b { color:#155e66; font-size:16px; }
+.st-key-workspace .stButton { margin-top:4px; }
+
+/* The scanner is a single visual sweep attached to a fresh search key.
+   It is only created when the real Find Similar Images action is clicked. */
+[class*="st-key-query-stage-scan-"] [data-testid="stImage"] {
+  position:relative !important;
+  isolation:isolate;
+  overflow:hidden !important;
+  border-radius:19px !important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.9), 0 12px 34px rgba(39,89,104,.12);
+}
+[class*="st-key-query-stage-scan-"] .scan-status {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:12px;
+  padding:10px 13px;
+  border:1px solid rgba(255,255,255,.88);
+  border-radius:13px;
+  background:rgba(227,248,245,.78);
+  color:#174d5c;
+  animation:scan-status-exit 1.45s ease-out both;
+}
+.scan-status-light { animation:scan-pulse .85s ease-in-out infinite alternate; }
+.scan-status b { display:block; font-size:12px; }
+.scan-status small { display:block; margin-top:2px; color:#547584; font-size:11px; }
+.scan-status-tag { margin-left:auto; color:#0c7779; font-size:9px; font-weight:850; letter-spacing:.1em; }
+@keyframes scan-sweep {
+  0% { top:-24%; opacity:0; }
+  12% { opacity:1; }
+  82% { opacity:1; }
+  100% { top:105%; opacity:0; }
+}
+@keyframes scan-texture { 0%,100%{opacity:0} 18%,78%{opacity:.75} }
+@keyframes scan-pulse { from{transform:scale(.82);box-shadow:0 0 0 3px rgba(42,150,144,.10)} to{transform:scale(1.08);box-shadow:0 0 0 7px rgba(42,150,144,.04)} }
+@keyframes scan-status-exit { 0%,68%{opacity:1;transform:translateY(0)} 100%{opacity:0;transform:translateY(-5px);height:0;margin-top:0;padding-top:0;padding-bottom:0;border-width:0} }
+
+/* Search results and pages enter with a restrained upward float. */
+@keyframes page-float-in { from{opacity:0;transform:translate3d(0,24px,0) scale(.99);filter:blur(1px)} to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)} }
+@media (hover:hover) {
+  [class*="st-key-gallery-"] [class*="st-key-rank"]:hover { transform:translateY(-5px) scale(1.012); box-shadow:0 18px 40px -22px rgba(29,81,98,.42); }
+}
+
+@media (max-width: 1050px) {
+  .stApp .stMainBlockContainer, .stApp [data-testid="stMainBlockContainer"], .stApp .block-container { width:96% !important; }
+  [class*="st-key-gallery-"] [data-testid="stHorizontalBlock"] { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 700px) {
+  .stApp .stMainBlockContainer, .stApp [data-testid="stMainBlockContainer"], .stApp .block-container { width:100% !important; padding:18px 16px 54px !important; }
+  .stApp h1.demo-head { font-size:clamp(34px,9vw,48px) !important; }
+  .stApp [data-testid="stSegmentedControl"] { width:100%; }
+  .stApp [data-testid="stSegmentedControl"] button { flex:1 1 0; padding:8px 5px; font-size:12px; }
+  .st-key-workspace [data-testid="stHorizontalBlock"] { flex-direction:column; gap:18px !important; }
+  .st-key-workspace [data-testid="stColumn"] { width:100%; flex:auto; }
+  .st-key-workspace img { height:clamp(190px,48vw,300px) !important; }
+  [class*="st-key-gallery-"] [data-testid="stHorizontalBlock"] { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px !important; }
+  [class*="st-key-gallery-"] [class*="st-key-rank"] { padding:10px !important; }
+  .results-heading { align-items:start; flex-direction:column; }
+  .protocol { grid-template-columns:1fr; }
+  .metric-row { grid-template-columns:1fr; }
+}
+
+
+
+/* v4: harden contrast of BaseWeb controls in both light and dark OS themes. */
+.stApp [data-testid="stSegmentedControl"],
+.stApp [data-testid="stSegmentedControl"] > div,
+.stApp [data-testid="stSegmentedControl"] [role="radiogroup"],
+.stApp [data-testid="stSegmentedControl"] [data-baseweb="button-group"],
+.stApp [role="radiogroup"]:has(button[aria-pressed]) {
+  color: #17384b !important;
+  background: rgba(245,251,253,.88) !important;
+  border: 1px solid rgba(255,255,255,.96) !important;
+  border-radius: 17px !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.98), 0 9px 26px rgba(39,83,99,.12) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+}
+.stApp [data-testid="stSegmentedControl"] * {
+  color: #35596b !important;
+  background-color: transparent !important;
+}
+.stApp [data-testid="stSegmentedControl"] button,
+.stApp [role="radiogroup"]:has(button[aria-pressed]) button {
+  min-height: 42px !important;
+  color: #35596b !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+}
+.stApp [data-testid="stSegmentedControl"] button[aria-pressed="true"],
+.stApp [role="radiogroup"]:has(button[aria-pressed]) button[aria-pressed="true"] {
+  color: #0b5964 !important;
+  background: rgba(255,255,255,.99) !important;
+  border-color: rgba(139,183,188,.36) !important;
+  box-shadow: 0 2px 10px rgba(29,73,91,.15), inset 0 1px rgba(255,255,255,.98) !important;
+}
+.stApp [data-testid="stSegmentedControl"] button:focus:not(:focus-visible) {
+  outline: none !important;
+}
+.stApp [data-testid="stSegmentedControl"] button:focus-visible {
+  outline: 2px solid #277e86 !important;
+  outline-offset: 2px !important;
+}
+
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"],
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div,
+.stApp [data-testid="stSelectbox"] [role="combobox"],
+.stApp [data-baseweb="select"] {
+  color: #17384b !important;
+  background: rgba(255,255,255,.97) !important;
+  background-color: rgba(255,255,255,.97) !important;
+  border-color: rgba(93,133,148,.42) !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.98), 0 3px 10px rgba(36,79,96,.06) !important;
+}
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] * {
+  color: #17384b !important;
+  background-color: transparent !important;
+}
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div {
+  background: rgba(255,255,255,.97) !important;
+}
+.stApp [data-baseweb="popover"] [role="listbox"],
+.stApp [data-baseweb="popover"] [role="option"],
+.stApp [data-baseweb="menu"] {
+  color: #17384b !important;
+  background: #ffffff !important;
+}
+.stApp [data-baseweb="popover"] [role="option"]:hover,
+.stApp [data-baseweb="popover"] [aria-selected="true"] {
+  color: #0b5964 !important;
+  background: #e8f5f4 !important;
+}
+
+/* Make the scanner sweep strong enough to see on a medical image without
+   changing or filtering the clinical pixels themselves. */
+[class*="st-key-query-stage-scan-"] [data-testid="stImage"] {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+}
+/* Smoothly land the viewport at the results after a successful retrieval. */
+[class*="st-key-results-anchor-"] { scroll-margin-top: 24px; }
+[class*="st-key-results-anchor-"] .results-heading { padding-top: 4px; }
+[class*="st-key-results-anchor-"] [class*="st-key-gallery-"] { scroll-margin-top: 24px; }
+
+
+/* v4.1: Streamlit 1.6x segmented control uses dedicated base-button test IDs. */
+:root { color-scheme: light; }
+.stApp .st-key-active_section {
+  width: max-content !important;
+  max-width: 100% !important;
+  margin: 18px 0 30px !important;
+  padding: 5px !important;
+  border: 1px solid rgba(255,255,255,.94) !important;
+  border-radius: 17px !important;
+  background: rgba(245,251,253,.88) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.98), 0 9px 26px rgba(39,83,99,.12) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+}
+.stApp .st-key-active_section [data-testid="stBaseButton-segmented_control"],
+.stApp .st-key-active_section [data-testid="stBaseButton-segmented_controlActive"] {
+  min-height: 42px !important;
+  padding: 8px 18px !important;
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  color: #35596b !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-weight: 700 !important;
+}
+.stApp .st-key-active_section [data-testid="stBaseButton-segmented_controlActive"] {
+  color: #0b5964 !important;
+  background: rgba(255,255,255,.99) !important;
+  border-color: rgba(139,183,188,.40) !important;
+  box-shadow: 0 2px 10px rgba(29,73,91,.15), inset 0 1px rgba(255,255,255,.98) !important;
+}
+.stApp .st-key-active_section [data-testid^="stBaseButton-segmented_control"] * {
+  color: inherit !important;
+  background: transparent !important;
+}
+.stApp .st-key-active_section [data-testid^="stBaseButton-segmented_control"]:focus:not(:focus-visible) {
+  outline: none !important;
+}
+.stApp .st-key-active_section [data-testid^="stBaseButton-segmented_control"]:focus-visible {
+  outline: 2px solid #277e86 !important;
+  outline-offset: 2px !important;
+}
+
+/* The demo select uses a stable key instead of depending only on internal DOM IDs. */
+.stApp .st-key-demo_case [data-baseweb="select"],
+.stApp .st-key-demo_case [data-baseweb="select"] > div,
+.stApp .st-key-demo_case [role="combobox"] {
+  min-height: 50px !important;
+  color: #17384b !important;
+  background: rgba(255,255,255,.98) !important;
+  background-color: rgba(255,255,255,.98) !important;
+  border-color: rgba(93,133,148,.42) !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.98), 0 3px 10px rgba(36,79,96,.06) !important;
+}
+.stApp .st-key-demo_case [data-baseweb="select"] *,
+.stApp .st-key-demo_case [role="combobox"] * {
+  color: #17384b !important;
+  background-color: transparent !important;
+}
+.stApp .st-key-demo_case input {
+  color: #17384b !important;
+  -webkit-text-fill-color: #17384b !important;
+  caret-color: #126a73 !important;
+}
+.stApp .st-key-demo_case [data-baseweb="select"] > div {
+  background: rgba(255,255,255,.98) !important;
+}
+.stApp [data-baseweb="popover"] [role="listbox"],
+.stApp [data-baseweb="popover"] [role="option"] {
+  color: #17384b !important;
+  background: #fff !important;
+}
+.stApp [data-baseweb="popover"] [role="option"]:hover,
+.stApp [data-baseweb="popover"] [aria-selected="true"] {
+  color: #0b5964 !important;
+  background: #e8f5f4 !important;
+}
+
+/* A second visible motion cue stays inside the status strip while the real
+   local retrieval call runs. No percentages or fabricated progress values. */
+.scan-status {
+  position: relative;
+  display: grid !important;
+  grid-template-columns: 8px minmax(0,1fr) auto;
+  align-items: center;
+  min-height: 58px;
+  padding: 10px 13px 17px !important;
+  overflow: hidden;
+}
+.scan-progress-track {
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  bottom: 8px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(31,115,125,.13);
+}
+.scan-progress-track span {
+  display: block;
+  width: 34%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #64d2c9, #0e7981, #9ceee3);
+  box-shadow: 0 0 12px rgba(54,192,184,.55);
+  animation: scan-track-sweep 1.15s cubic-bezier(.22,1,.36,1) infinite;
+}
+@keyframes scan-track-sweep {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(330%); }
+}
+
+/* Result anchor only scrolls into view after a successful Find action. */
+[class*="st-key-results-anchor-"] {
+  scroll-margin-top: 22px;
+  padding-top: 4px;
+}
+
+@media (max-width:700px) {
+  .stApp .st-key-active_section { width:100% !important; }
+  .stApp .st-key-active_section [data-testid^="stBaseButton-segmented_control"] {
+    padding-left: 7px !important;
+    padding-right: 7px !important;
+    font-size: 12px !important;
+  }
+}
+
+
+/* Fallback using the stable widget key and actual button descendants. */
+.stApp .st-key-active_section button {
+  min-height: 42px !important;
+  padding: 8px 18px !important;
+  color: #35596b !important;
+  background: rgba(245,251,253,.18) !important;
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+.stApp .st-key-active_section button[data-testid="stBaseButton-segmented_controlActive"],
+.stApp .st-key-active_section button[aria-pressed="true"],
+.stApp .st-key-active_section button[aria-checked="true"] {
+  color: #0b5964 !important;
+  background: #ffffff !important;
+  border-color: rgba(139,183,188,.42) !important;
+  box-shadow: 0 2px 10px rgba(29,73,91,.15), inset 0 1px #fff !important;
+}
+.stApp .st-key-active_section button:not([aria-pressed="true"]):not([aria-checked="true"]):hover {
+  color: #0b5964 !important;
+  background: rgba(255,255,255,.68) !important;
+}
+.stApp .st-key-active_section button * { color: inherit !important; }
+
+.stApp .st-key-demo_case [data-testid="stSelectbox"],
+.stApp .st-key-demo_case [data-baseweb="select"] > div,
+.stApp .st-key-demo_case [role="combobox"] {
+  color: #17384b !important;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border-color: rgba(93,133,148,.48) !important;
+}
+.stApp .st-key-demo_case [data-testid="stSelectbox"] *,
+.stApp .st-key-demo_case [data-baseweb="select"] *,
+.stApp .st-key-demo_case [role="combobox"] * {
+  color: #17384b !important;
+}
+
+
+/* v5: React-Aria selectbox styling (Streamlit >= 1.59). The new widget is a
+   single Group containing an input and a sibling Open button; styling only the
+   input leaves the arrow segment in the dark theme. */
+.stApp .st-key-demo_case [data-testid="stSelectbox"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.stApp .st-key-demo_case [data-testid="stWidgetLabel"],
+.stApp .st-key-demo_case [data-testid="stWidgetLabel"] * {
+  background: transparent !important;
+  color: #456175 !important;
+}
+.stApp .st-key-demo_case [data-testid="stSelectbox"] [role="group"] {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  min-height: 52px !important;
+  height: 52px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  border: 1px solid rgba(93,133,148,.48) !important;
+  border-radius: 14px !important;
+  background: rgba(255,255,255,.98) !important;
+  background-color: rgba(255,255,255,.98) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.98), 0 3px 10px rgba(36,79,96,.07) !important;
+}
+.stApp .st-key-demo_case [data-testid="stSelectbox"] [role="group"]:focus-within,
+.stApp .st-key-demo_case [data-testid="stSelectbox"] [role="group"][data-focus-within] {
+  border-color: #4b9aa0 !important;
+  box-shadow: 0 0 0 3px rgba(49,137,145,.12), inset 0 1px #fff !important;
+}
+.stApp .st-key-demo_case [data-testid="stSelectbox"] [role="group"] input,
+.stApp .st-key-demo_case [data-testid="stSelectbox"] input[aria-label="Validation demo case"] {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  height: 50px !important;
+  min-height: 50px !important;
+  padding: 0 15px !important;
+  box-sizing: border-box !important;
+  color: #17384b !important;
+  -webkit-text-fill-color: #17384b !important;
+  caret-color: #126a73 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  font-size: 15px !important;
+}
+.stApp .st-key-demo_case [data-testid="stSelectbox"] [role="group"] button[aria-label="Open"] {
+  display: flex !important;
+  flex: 0 0 48px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  height: 50px !important;
+  min-height: 50px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #285b6b !important;
+  background: rgba(240,248,249,.88) !important;
+  background-color: rgba(240,248,249,.88) !important;
+  border: 0 !important;
+  border-left: 1px solid rgba(93,133,148,.18) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transition: background .22s ease, color .22s ease !important;
+}
+.stApp .st-key-demo_case [data-testid="stSelectbox"] [role="group"] button[aria-label="Open"]:hover,
+.stApp .st-key-demo_case [data-testid="stSelectbox"] [role="group"] button[aria-label="Open"][data-hovered] {
+  color: #0b5964 !important;
+  background: #e5f3f2 !important;
+  background-color: #e5f3f2 !important;
+}
+.stApp .st-key-demo_case [data-testid="stSelectbox"] [role="group"] button[aria-label="Open"] svg {
+  color: #285b6b !important;
+  fill: currentColor !important;
+}
+.stApp [data-testid="stSelectboxVirtualDropdown"] {
+  z-index: 100000 !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255,255,255,.95) !important;
+  border-radius: 14px !important;
+  background: #ffffff !important;
+  color: #17384b !important;
+  box-shadow: 0 16px 40px rgba(29,73,91,.18) !important;
+}
+.stApp [data-testid="stSelectboxVirtualDropdown"] [role="listbox"] {
+  background: #ffffff !important;
+  color: #17384b !important;
+}
+.stApp [data-testid="stSelectboxVirtualDropdown"] [role="option"] {
+  color: #17384b !important;
+  background: transparent !important;
+  border-radius: 9px !important;
+}
+.stApp [data-testid="stSelectboxVirtualDropdown"] [role="option"] [data-item-hl] {
+  color: #17384b !important;
+  background: transparent !important;
+}
+.stApp [data-testid="stSelectboxVirtualDropdown"] [role="option"][data-focused] [data-item-hl],
+.stApp [data-testid="stSelectboxVirtualDropdown"] [role="option"][data-hovered] [data-item-hl] {
+  color: #0b5964 !important;
+  background: #e8f5f4 !important;
+}
+
+/* v5: the explicit anchor is the scroll destination after successful retrieval. */
+.results-scroll-target {
+  display: block !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-height: 1px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  scroll-margin-top: 26px !important;
+}
+
+
+/* -------------------------------------------------------------------------
+   LesionLink v6 — translucent iOS-inspired case picker, visible reveal CTA,
+   sequential Top-5 image scan, and staggered page entrance.
+   ------------------------------------------------------------------------- */
+
+/* React-Aria selectbox field (current Streamlit) + BaseWeb fallback. */
+.stApp .st-key-demo_case [data-testid="stSelectbox"],
+.stApp .st-key-demo_case [role="combobox"],
+.stApp .st-key-demo_case [data-baseweb="select"] > div {
+  color: #17384b !important;
+  background: rgba(248, 253, 254, .70) !important;
+  background-color: rgba(248, 253, 254, .70) !important;
+  border: 1px solid rgba(255, 255, 255, .94) !important;
+  border-radius: 16px !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.98), 0 7px 20px rgba(34,82,98,.09) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(185%) !important;
+  backdrop-filter: blur(26px) saturate(185%) !important;
+}
+.stApp .st-key-demo_case [data-testid="stSelectbox"] input,
+.stApp .st-key-demo_case [role="combobox"] input,
+.stApp .st-key-demo_case input {
+  color: #17384b !important;
+  -webkit-text-fill-color: #17384b !important;
+  caret-color: #126a73 !important;
+  background: transparent !important;
+  font-weight: 600 !important;
+}
+.stApp .st-key-demo_case button[aria-label="Open"],
+.stApp .st-key-demo_case button[aria-label*="Open"],
+.stApp .st-key-demo_case [data-testid*="Selectbox"] button {
+  min-width: 46px !important;
+  min-height: 48px !important;
+  color: #176b73 !important;
+  background: rgba(222, 242, 241, .54) !important;
+  border: 0 !important;
+  border-left: 1px solid rgba(112, 158, 166, .22) !important;
+  border-radius: 0 15px 15px 0 !important;
+  box-shadow: none !important;
+}
+.stApp .st-key-demo_case button[aria-label="Open"] svg,
+.stApp .st-key-demo_case button[aria-label*="Open"] svg {
+  color: #176b73 !important;
+  fill: currentColor !important;
+}
+.stApp .st-key-demo_case [data-testid="stSelectbox"]:focus-within,
+.stApp .st-key-demo_case [role="combobox"]:focus-within {
+  border-color: rgba(28, 127, 137, .52) !important;
+  box-shadow: 0 0 0 3px rgba(58, 157, 163, .12), inset 0 1px white !important;
+}
+
+/* The new Streamlit dropdown is portalled outside .stApp, below <body>. */
+body [data-testid="stSelectboxVirtualDropdown"],
+body [data-testid="stSelectboxVirtualDropdown"] [role="listbox"] {
+  z-index: 1000070 !important;
+  color: #17384b !important;
+  background: rgba(241, 250, 251, .76) !important;
+  background-color: rgba(241, 250, 251, .76) !important;
+  border: 1px solid rgba(255,255,255,.94) !important;
+  border-radius: 19px !important;
+  box-shadow: 0 20px 52px rgba(29,72,89,.20), inset 0 1px rgba(255,255,255,.95) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(190%) !important;
+  backdrop-filter: blur(30px) saturate(190%) !important;
+  padding: 6px !important;
+}
+body [data-testid="stSelectboxVirtualDropdown"] [role="listbox"] {
+  max-height:260px !important;
+  overflow-y:auto !important;
+}
+
+/* Fallback for the isolated motion controller: keep baseline bars animated
+   from zero using the same approved target already present on each element. */
+@keyframes lesionlink-baseline-bar-fill {
+  from { width:0%; }
+  to { width:var(--bar-target); }
+}
+body .baseline-panel .bar-fill[data-bar-target] {
+  animation: lesionlink-baseline-bar-fill 1750ms cubic-bezier(.22,1,.36,1) both;
+}
+body [data-testid="stSelectboxVirtualDropdown"] [role="option"] {
+  margin: 2px 0 !important;
+  padding: 10px 13px !important;
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  color: #24495b !important;
+  background: transparent !important;
+  font-weight: 550 !important;
+  transition: background .22s ease, color .22s ease, transform .22s var(--motion-ease) !important;
+}
+body [data-testid="stSelectboxVirtualDropdown"] [role="option"]:hover,
+body [data-testid="stSelectboxVirtualDropdown"] [role="option"][data-focused="true"],
+body [data-testid="stSelectboxVirtualDropdown"] [role="option"][aria-selected="true"] {
+  color: #0d5f69 !important;
+  background: rgba(210, 239, 236, .78) !important;
+  border-color: rgba(255,255,255,.86) !important;
+}
+body [data-testid="stSelectboxVirtualDropdown"] [role="option"]:active {
+  transform: scale(.985);
+}
+
+/* Explicitly tactile Ground Truth action. It is an optional reveal action,
+   not an indicator of clinical risk or model confidence. */
+.stApp .st-key-reveal_validation_ground_truth button,
+.stApp .st-key-reveal_validation_ground_truth [data-testid^="stBaseButton-"] {
+  min-height: 48px !important;
+  padding: 10px 18px !important;
+  border: 1px solid rgba(29, 119, 128, .48) !important;
+  border-radius: 14px !important;
+  color: #0e5d68 !important;
+  background: linear-gradient(135deg, rgba(255,255,255,.96), rgba(220,243,241,.91)) !important;
+  box-shadow: 0 8px 22px -12px rgba(17, 94, 105, .42), inset 0 1px rgba(255,255,255,.98) !important;
+  font-weight: 750 !important;
+  letter-spacing: .005em !important;
+  transition: transform .28s var(--motion-ease), box-shadow .28s var(--motion-ease), background .28s ease !important;
+}
+.stApp .st-key-reveal_validation_ground_truth button *,
+.stApp .st-key-reveal_validation_ground_truth [data-testid^="stBaseButton-"] * {
+  color: #0e5d68 !important;
+}
+.stApp .st-key-reveal_validation_ground_truth button:hover,
+.stApp .st-key-reveal_validation_ground_truth [data-testid^="stBaseButton-"]:hover {
+  transform: translateY(-2px) !important;
+  background: linear-gradient(135deg, #ffffff, #d2eeeb) !important;
+  box-shadow: 0 13px 28px -12px rgba(17, 94, 105, .48), inset 0 1px white !important;
+}
+.stApp .st-key-reveal_validation_ground_truth button:active,
+.stApp .st-key-reveal_validation_ground_truth [data-testid^="stBaseButton-"]:active {
+  transform: translateY(0) scale(.98) !important;
+}
+
+/* A restrained status label separates the image gallery from the paragraph. */
+.results-review-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 15px;
+  padding: 8px 13px;
+  border: 1px solid rgba(255,255,255,.88);
+  border-radius: 999px;
+  color: #225d68;
+  background: rgba(246,252,252,.58);
+  box-shadow: inset 0 1px rgba(255,255,255,.9), 0 5px 16px rgba(32,75,91,.06);
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  backdrop-filter: blur(18px) saturate(175%);
+}
+.results-review-label b { display:block; font-size:11px; font-weight:800; letter-spacing:.04em; }
+.results-review-label small { display:block; margin-top:2px; color:#5b7784; font-size:10px; }
+.results-review-dot {
+  width:8px; height:8px; flex:0 0 8px; border-radius:50%;
+  background:#2b9a91; box-shadow:0 0 0 4px rgba(43,154,145,.12);
+  animation:ll-review-pulse 1.25s ease-in-out 3;
+}
+@keyframes ll-review-pulse {
+  0%,100% { box-shadow:0 0 0 3px rgba(43,154,145,.12); opacity:.75; }
+  50% { box-shadow:0 0 0 8px rgba(43,154,145,.04); opacity:1; }
+}
+
+/* One-pass visual sweep across each real Top-5 dermoscopic image. This is a
+   presentation/reveal animation after ranking, not a second model inference. */
+[class*="st-key-gallery-"] [class*="st-key-rank"] [data-testid="stImage"] {
+  position:relative !important;
+  isolation:isolate !important;
+  overflow:hidden !important;
+  border-radius:14px !important;
+}
+[class*="st-key-gallery-"] [class*="st-key-rank"] [data-testid="stImage"] img {
+  position:relative;
+  z-index:0;
+}
+[class*="st-key-gallery-"] .st-key-rank1 [data-testid="stImage"]::before,
+[class*="st-key-gallery-"] .st-key-rank1 [data-testid="stImage"]::after { animation-delay:.24s; }
+[class*="st-key-gallery-"] .st-key-rank2 [data-testid="stImage"]::before,
+[class*="st-key-gallery-"] .st-key-rank2 [data-testid="stImage"]::after { animation-delay:.43s; }
+[class*="st-key-gallery-"] .st-key-rank3 [data-testid="stImage"]::before,
+[class*="st-key-gallery-"] .st-key-rank3 [data-testid="stImage"]::after { animation-delay:.62s; }
+[class*="st-key-gallery-"] .st-key-rank4 [data-testid="stImage"]::before,
+[class*="st-key-gallery-"] .st-key-rank4 [data-testid="stImage"]::after { animation-delay:.81s; }
+[class*="st-key-gallery-"] .st-key-rank5 [data-testid="stImage"]::before,
+[class*="st-key-gallery-"] .st-key-rank5 [data-testid="stImage"]::after { animation-delay:1s; }
+@keyframes ll-top5-sweep {
+  0% { top:-28%; opacity:0; }
+  13% { opacity:1; }
+  82% { opacity:.95; }
+  100% { top:112%; opacity:0; }
+}
+@keyframes ll-top5-texture {
+  0%,100% { opacity:0; }
+  18%,78% { opacity:.68; }
+}
+
+/* v6: the page container gets a new animation-name only on section changes.
+   This is deliberately not tied to normal Streamlit widget reruns. */
+
+
+
+/* The native select popover opens with a restrained translucent glass motion. */
+@keyframes lesionlink-select-popover-in {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+body [data-testid="stSelectboxVirtualDropdown"] {
+  animation: lesionlink-select-popover-in .24s cubic-bezier(.22,1,.36,1) both;
+}
+
+
+
+/* v7 — align the Validation demo case label with the input's inner text. */
+.stApp .st-key-demo_case [data-testid="stWidgetLabel"] {
+  display: block !important;
+  margin: 0 0 9px 0 !important;
+  padding: 0 0 0 14px !important;
+  box-sizing: border-box !important;
+}
+.stApp .st-key-demo_case [data-testid="stWidgetLabel"] p {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.35 !important;
+  color: #456175 !important;
+  font-weight: 650 !important;
+}
+.stApp .st-key-demo_case [data-testid="stSelectbox"] {
+  margin-top: 0 !important;
+}
+html.lesionlink-scroll-gated,
+html.lesionlink-scroll-gated body {
+  overscroll-behavior-y: contain !important;
+}
+
+
+/* ================================================================
+   LesionLink v8 — deterministic case label, page entrance and real scan beam
+   ================================================================ */
+.case-select-label {
+  display:block;
+  width:100%;
+  margin: 2px 0 11px !important;
+  padding: 0 0 0 24px !important;
+  box-sizing:border-box;
+  color:#456175 !important;
+  font-size:14px !important;
+  line-height:1.4 !important;
+  font-weight:700 !important;
+  letter-spacing:.005em;
+}
+.stApp .st-key-demo_case [data-testid="stWidgetLabel"] { display:none !important; }
+.stApp .st-key-demo_case { margin-top:0 !important; }
+.stApp .st-key-demo_case [data-testid="stSelectbox"],
+.stApp .st-key-demo_case [role="combobox"] { margin-top:0 !important; }
+
+/* Visible fallback entrance. The unique per-generation animation emitted
+   by app.py has the same specificity and comes later in the document. */
+/* Remove the older whole-image texture flash. The v8 beam is a real DOM node. */
+.ll-scan-frame-v8 {
+  position:relative !important;
+  isolation:isolate !important;
+  overflow:hidden !important;
+  border-radius:14px !important;
+  background:rgba(210,232,231,.28) !important;
+  contain:paint;
+}
+.ll-scan-frame-v8 > img,
+.ll-scan-frame-v8 img {
+  position:relative !important;
+  z-index:0 !important;
+  display:block !important;
+}
+.ll-scan-beam-v8 {
+  position:absolute !important;
+  z-index:20 !important;
+  pointer-events:none !important;
+  display:block !important;
+  left:0 !important;
+  right:0 !important;
+  top:-36% !important;
+  width:100% !important;
+  height:38% !important;
+  opacity:0;
+  border:0 !important;
+  border-bottom:3px solid rgba(207,255,251,.98) !important;
+  background:linear-gradient(180deg,
+    rgba(53,220,209,0) 0%,
+    rgba(53,220,209,.08) 42%,
+    rgba(53,220,209,.30) 82%,
+    rgba(214,255,251,.48) 100%) !important;
+  box-shadow:0 9px 24px rgba(36,222,210,.42), 0 0 19px rgba(86,255,242,.68) !important;
+  mix-blend-mode:screen;
+  will-change:transform,opacity;
+}
+.ll-scan-beam-v8::after {
+  content:"";
+  position:absolute;
+  left:0; right:0; bottom:-3px;
+  height:2px;
+  background:#e8fffd;
+  box-shadow:0 0 7px 2px rgba(103,255,243,.9), 0 0 18px 5px rgba(44,222,207,.62);
+}
+.ll-scan-grid-v8 {
+  position:absolute !important;
+  z-index:18 !important;
+  pointer-events:none !important;
+  inset:0 !important;
+  display:block !important;
+  opacity:0;
+  background:repeating-linear-gradient(to bottom,
+    rgba(85,244,231,.13) 0 1px,
+    transparent 1px 9px) !important;
+  mix-blend-mode:screen;
+  will-change:opacity;
+}
+.ll-scan-hud-v8 {
+  position:absolute !important;
+  z-index:22 !important;
+  top:9px !important;
+  left:9px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  min-height:24px !important;
+  padding:4px 9px !important;
+  border:1px solid rgba(220,255,252,.84) !important;
+  border-radius:999px !important;
+  color:#f3fffe !important;
+  background:rgba(10,83,91,.78) !important;
+  box-shadow:0 4px 14px rgba(8,54,64,.24), inset 0 1px rgba(255,255,255,.25) !important;
+  font:800 9px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif !important;
+  letter-spacing:.105em !important;
+  text-shadow:0 1px 2px rgba(0,0,0,.25);
+  opacity:0;
+  pointer-events:none !important;
+  white-space:nowrap !important;
+  -webkit-backdrop-filter:blur(12px) saturate(170%);
+  backdrop-filter:blur(12px) saturate(170%);
+}
+.ll-scan-hud-v8::before {
+  content:"";
+  width:6px; height:6px; margin-right:6px; flex:0 0 6px;
+  border-radius:50%; background:#8afff1;
+  box-shadow:0 0 8px rgba(138,255,241,.95);
+}
+.results-review-label { margin-bottom:20px !important; }
+
+
+
+/* ================================================================
+   LesionLink v9 — real page motion, centered pre-search focus, scan beams
+   ================================================================ */
+:root {
+  --ll-motion-ease: cubic-bezier(.22,1,.36,1);
+}
+
+/* Give the case label a deliberate inset, matching the selector's inner text. */
+.stApp .case-select-label {
+  display:flex !important;
+  align-items:center !important;
+  min-height:22px !important;
+  width:calc(100% - 18px) !important;
+  margin:3px 0 9px 18px !important;
+  padding:0 0 0 10px !important;
+  box-sizing:border-box !important;
+  color:#456175 !important;
+  font-size:14px !important;
+  line-height:1.4 !important;
+  font-weight:700 !important;
+  letter-spacing:.005em !important;
+  border-left:2px solid rgba(57,145,148,.42) !important;
+}
+.stApp .case-select-label .case-label-text {
+  display:block !important;
+  padding-left:2px !important;
+}
+.stApp .st-key-demo_case { margin:0 !important; width:100% !important; }
+.stApp .st-key-demo_case [data-testid="stSelectbox"] { margin:0 !important; }
+
+/* Make the complete rounded Query Workspace visible on common laptop/desktop heights. */
+.stApp .st-key-workspace img { height:clamp(205px, 25vh, 258px) !important; }
+.stApp .st-key-workspace { padding:clamp(20px,2.4vw,30px) !important; margin-top:12px !important; }
+.stApp .st-key-workspace [data-testid="stVerticalBlock"] { gap:12px; }
+@media (max-width:700px) {
+  .stApp .st-key-workspace img { height:clamp(160px,34vh,230px) !important; }
+  .stApp .case-select-label { margin-left:10px !important; width:calc(100% - 10px) !important; }
+}
+
+/* Place Dataset attribution in its own spaced glass region. */
+.stApp [class*="st-key-dataset-attribution-"] {
+  display:block !important;
+  margin-top:34px !important;
+  padding-top:4px !important;
+}
+.stApp [class*="st-key-dataset-attribution-"] [data-testid="stExpander"] {
+  margin-top:0 !important;
+  border:1px solid rgba(255,255,255,.82) !important;
+  border-radius:18px !important;
+  background:rgba(255,255,255,.54) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.9), 0 12px 30px -22px rgba(40,83,101,.35) !important;
+  backdrop-filter:blur(22px) saturate(175%) !important;
+}
+.stApp [class*="st-key-dataset-attribution-"] summary { padding:17px 20px !important; }
+.stApp [class*="st-key-dataset-attribution-"] [data-testid="stExpanderDetails"] { padding:8px 22px 18px !important; }
+
+/* Remove the old CSS-only page entrance. v9 runs Web Animations on the
+   selected keyed page after Streamlit has committed it to the live DOM. */
+.ll-page-generation-marker { display:block; width:0; height:0; overflow:hidden; pointer-events:none; }
+
+/* A clear, moving scan band across each actual result image (not a card flash). */
+.ll-scan-frame-v9 {
+  position:relative !important;
+  display:block !important;
+  overflow:hidden !important;
+  isolation:isolate !important;
+  border-radius:12px !important;
+  line-height:0 !important;
+  background:rgba(190,220,220,.20) !important;
+}
+.ll-scan-frame-v9 > img,
+.ll-scan-frame-v9 img { position:relative !important; z-index:0 !important; display:block !important; }
+.ll-scan-beam-v9 {
+  position:absolute !important;
+  z-index:40 !important;
+  left:0 !important;
+  right:0 !important;
+  display:block !important;
+  pointer-events:none !important;
+  border:0 !important;
+  border-bottom:3px solid rgba(230,255,252,.98) !important;
+  background:linear-gradient(180deg,
+    rgba(37,204,197,.04) 0%,
+    rgba(39,215,207,.22) 50%,
+    rgba(202,255,250,.58) 100%) !important;
+  box-shadow:0 8px 28px rgba(43,220,207,.52), 0 0 18px 4px rgba(92,255,244,.42) !important;
+  mix-blend-mode:screen !important;
+  will-change:transform,opacity;
+}
+.ll-scan-beam-v9::after {
+  content:"";
+  position:absolute;
+  left:0; right:0; bottom:-3px;
+  height:2px;
+  background:#f1fffe;
+  box-shadow:0 0 9px 3px rgba(141,255,247,.95), 0 0 22px 7px rgba(45,217,205,.66);
+}
+.ll-scan-grid-v9 {
+  position:absolute !important;
+  z-index:30 !important;
+  inset:0 !important;
+  display:block !important;
+  pointer-events:none !important;
+  background:repeating-linear-gradient(to bottom,rgba(117,249,238,.13) 0 1px,transparent 1px 8px) !important;
+  mix-blend-mode:screen !important;
+}
+.ll-scan-hud-v9 {
+  position:absolute !important;
+  z-index:50 !important;
+  top:8px !important;
+  left:8px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  min-height:23px !important;
+  padding:4px 8px !important;
+  border:1px solid rgba(228,255,252,.9) !important;
+  border-radius:999px !important;
+  color:#f2fffe !important;
+  background:rgba(8,75,83,.84) !important;
+  box-shadow:0 4px 14px rgba(8,54,64,.22), inset 0 1px rgba(255,255,255,.3) !important;
+  font:800 9px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif !important;
+  letter-spacing:.10em !important;
+  white-space:nowrap !important;
+  pointer-events:none !important;
+  opacity:0;
+  backdrop-filter:blur(14px) saturate(180%) !important;
+}
+.ll-scan-hud-v9::before {
+  content:"";
+  width:6px;height:6px;flex:0 0 6px;margin-right:6px;border-radius:50%;
+  background:#9efff4;box-shadow:0 0 8px rgba(158,255,244,.95);
+}
+.ll-scan-card-active-v9 {
+  border-color:rgba(77,201,194,.9) !important;
+  box-shadow:0 12px 30px -16px rgba(23,163,160,.55), inset 0 1px rgba(255,255,255,.92) !important;
+}
+.ll-scan-card-complete-v9 { border-color:rgba(115,180,177,.55) !important; }
+
+/* Navigation, controls and buttons get spring-like touch feedback. */
+.stApp [data-testid="stSegmentedControl"] button,
+.stApp .stButton button,
+.stApp [data-testid="stSelectbox"] [role="combobox"] {
+  transition:transform .42s var(--ll-motion-ease), box-shadow .42s var(--ll-motion-ease),
+    background .35s var(--ll-motion-ease), border-color .35s var(--ll-motion-ease), color .3s ease !important;
+}
+@media (hover:hover) {
+  .stApp [data-testid="stSegmentedControl"] button:hover { transform:translateY(-1px); }
+  .stApp .stButton button:hover { transform:translateY(-2px); box-shadow:0 10px 22px rgba(35,90,105,.14); }
+  .stApp .st-key-workspace:hover { box-shadow:inset 0 1px white,inset 1px 0 #fff9,0 22px 54px -24px #39707870; }
+}
+.stApp .stButton button:active,
+.stApp [data-testid="stSegmentedControl"] button:active { transform:scale(.975) !important; }
+
+/* Dropdown option menu: translucent, softly rounded, and readable. */
+body [role="listbox"], body [data-baseweb="popover"], body [data-testid*="VirtualDropdown"] {
+  color:#17384b !important;
+  background:rgba(248,253,255,.88) !important;
+  border:1px solid rgba(255,255,255,.92) !important;
+  border-radius:16px !important;
+  box-shadow:0 18px 48px rgba(36,77,95,.19), inset 0 1px rgba(255,255,255,.95) !important;
+  backdrop-filter:blur(28px) saturate(185%) !important;
+  -webkit-backdrop-filter:blur(28px) saturate(185%) !important;
+}
+body [role="option"] { color:#17384b !important; background:transparent !important; transition:background .25s var(--ll-motion-ease); }
+body [role="option"][aria-selected="true"], body [role="option"]:hover { color:#0b5964 !important; background:rgba(214,240,238,.84) !important; }
+
+html.lesionlink-scroll-gated, html.lesionlink-scroll-gated body { overscroll-behavior-y:contain !important; }
+
+
+
+/* v9.1: scan layers stay fully hidden until the corresponding image is scanned. */
+.ll-scan-beam-v9,
+.ll-scan-grid-v9 {
+  opacity: 0; /* WAAPI must be able to animate this value above the base style. */
+}
+.ll-scan-beam-v9 {
+  mix-blend-mode: normal !important;
+  background: linear-gradient(180deg,
+    rgba(5,116,128,.05) 0%,
+    rgba(12,160,163,.18) 34%,
+    rgba(49,222,211,.42) 78%,
+    rgba(231,255,251,.72) 100%) !important;
+}
+.ll-scan-grid-v9 {
+  background: repeating-linear-gradient(to bottom,
+    rgba(35,168,166,.12) 0 1px,
+    transparent 1px 9px) !important;
+}
+
+/* Keep the native popover's React-Aria transform reserved for anchoring.
+   Its parent is position:fixed and receives the trigger coordinates inline. */
+
+
+
+/* v10 — stable motion runtime, balanced query labels, and reliable visual surfaces. */
+.stApp .st-key-ll-motion-runtime {
+  position:fixed !important; right:0 !important; bottom:0 !important;
+  width:1px !important; height:1px !important; min-width:1px !important; min-height:1px !important;
+  overflow:hidden !important; opacity:0 !important; pointer-events:none !important;
+  clip-path:inset(50%) !important; z-index:-1 !important; margin:0 !important; padding:0 !important;
+}
+.stApp .st-key-ll-motion-runtime iframe {
+  display:block !important; width:1px !important; height:1px !important;
+  min-width:1px !important; min-height:1px !important; border:0 !important;
+}
+/* Motion toggle remains small and legible in the masthead. */
+.stApp [class*="st-key-motion_enabled"] { justify-content:flex-end; }
+.stApp [class*="st-key-motion_enabled"] label { font-size:12px !important; color:#426273 !important; white-space:nowrap; }
+.stApp [class*="st-key-motion_enabled"] [data-testid="stSwitch"] { transform:scale(.94); transform-origin:right center; }
+/* Query image label uses a single aligned row; no detached badge. */
+.stApp .image-label {
+  display:flex !important; align-items:center !important; justify-content:space-between !important;
+  gap:16px !important; width:100% !important; margin:0 0 14px !important; padding:0 14px !important;
+  min-height:34px !important; box-sizing:border-box !important;
+}
+.stApp .image-label b { display:block; line-height:1.25; }
+.stApp .image-label span {
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+  min-height:30px !important; padding:5px 14px !important; margin:0 !important;
+  border:1px solid rgba(255,255,255,.92) !important; border-radius:999px !important;
+  background:rgba(255,255,255,.58) !important; backdrop-filter:blur(18px) saturate(170%);
+  box-shadow:0 4px 14px rgba(40,89,104,.08), inset 0 1px 0 rgba(255,255,255,.9);
+  color:#326a70 !important; line-height:1 !important; white-space:nowrap;
+}
+.stApp .case-select-label {
+  display:block !important; width:100% !important; margin:4px 0 10px !important;
+  padding:0 0 0 16px !important; box-sizing:border-box !important;
+}
+.stApp .case-select-label .case-label-text {
+  display:inline-block !important; margin:0 !important; padding:0 !important;
+  line-height:1.35 !important; color:#486575 !important; font-size:13px !important; font-weight:650 !important;
+}
+/* Keep the full rounded workspace visible; do not clip its border at the viewport. */
+.stApp .st-key-workspace {
+  box-sizing:border-box !important; width:100% !important; max-width:100% !important;
+  border-radius:26px !important; padding:clamp(22px,2.5vw,38px) !important;
+  margin:22px 0 32px !important; overflow:visible !important;
+}
+.stApp .st-key-workspace [data-testid="stImage"] img {
+  height:clamp(220px,26vw,360px) !important; object-fit:contain !important;
+}
+/* The scan is a moving beam overlay on the image itself, never a full-card blink. */
+.ll-v10-scan-frame { position:relative !important; overflow:hidden !important; isolation:isolate !important; }
+.ll-v10-scan-overlay {
+  position:absolute !important; inset:0 !important; z-index:9 !important; overflow:hidden !important;
+  pointer-events:none !important; border-radius:inherit !important;
+  background:linear-gradient(180deg,rgba(10,76,92,.05),transparent 35%,rgba(10,76,92,.025));
+}
+.ll-v10-scan-grid {
+  position:absolute !important; inset:0 !important; opacity:0 !important;
+  background-image:linear-gradient(rgba(46,221,213,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(46,221,213,.12) 1px,transparent 1px);
+  background-size:100% 18px,18px 100%; mix-blend-mode:screen !important;
+}
+.ll-v10-scan-beam {
+  position:absolute !important; left:-4% !important; width:108% !important; top:0 !important;
+  height:42px !important; opacity:0 !important; pointer-events:none !important;
+  background:linear-gradient(180deg,transparent 0%,rgba(28,205,206,.06) 20%,rgba(30,222,224,.22) 70%,rgba(255,255,255,.78) 96%,rgba(24,194,207,.22) 100%);
+  border-bottom:1px solid rgba(255,255,255,.96) !important;
+  box-shadow:0 5px 18px rgba(31,207,211,.45),0 0 26px rgba(79,221,229,.35) !important;
+}
+.ll-v10-scan-beam i {
+  position:absolute !important; left:0 !important; right:0 !important; bottom:-2px !important;
+  height:3px !important; background:#eaffff !important;
+  box-shadow:0 0 7px 2px rgba(225,255,255,.95),0 0 20px 5px rgba(38,218,220,.85) !important;
+}
+.ll-v10-scan-hud {
+  position:absolute !important; top:10px !important; right:10px !important; z-index:2 !important;
+  padding:5px 9px !important; border:1px solid rgba(255,255,255,.65) !important; border-radius:999px !important;
+  color:#f4ffff !important; background:rgba(8,62,76,.72) !important;
+  backdrop-filter:blur(12px) !important; font-size:9px !important; font-weight:850 !important; letter-spacing:.12em !important;
+  text-shadow:0 1px 5px rgba(0,0,0,.3) !important;
+}
+.ll-v10-scan-active { outline:2px solid rgba(81,213,211,.7) !important; outline-offset:3px !important; }
+.ll-v10-scan-complete { box-shadow:0 0 0 1px rgba(65,161,157,.24),0 12px 28px -20px rgba(29,91,104,.42) !important; }
+/* Give Dataset attribution its own breathing room on About. */
+.stApp [class*="st-key-dataset-attribution-"] { margin-top:36px !important; }
+.stApp [class*="st-key-dataset-attribution-"] [data-testid="stExpander"] {
+  border:1px solid rgba(255,255,255,.84) !important; border-radius:20px !important;
+  background:rgba(255,255,255,.62) !important; backdrop-filter:blur(22px) saturate(175%) !important;
+  box-shadow:0 12px 30px -22px rgba(38,76,93,.32),inset 0 1px 0 rgba(255,255,255,.92) !important;
+}
+/* Explicit app-level control: animations are ON by default, and can be turned off by the user. */
+.stApp .st-key-motion-runtime iframe { color-scheme:light; }
+.stApp .st-key-ll-motion-runtime { contain:strict; }
+
+
+/* V10: the same-origin iframe owns transitions and scan motion; CSS owns materials only. */
+.stApp .image-label {
+  display:flex !important; align-items:center !important; justify-content:space-between !important;
+  gap:18px !important; width:100% !important; min-height:40px !important;
+  margin:0 0 14px !important; padding:0 16px !important; box-sizing:border-box !important;
+}
+.stApp .image-label b { font-size:14px !important; font-weight:750 !important; line-height:1.25 !important; }
+.stApp .image-label span {
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+  min-height:32px !important; padding:6px 15px !important; margin-left:auto !important;
+  border:1px solid rgba(255,255,255,.92) !important; border-radius:999px !important;
+  background:rgba(255,255,255,.58) !important; color:#326a70 !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 4px 14px rgba(40,89,104,.08) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(175%) !important;
+  backdrop-filter:blur(18px) saturate(175%) !important; white-space:nowrap !important;
+}
+.stApp .st-key-workspace { border-radius:26px !important; overflow:visible !important; }
+.stApp .st-key-workspace [data-testid="stImage"] { border-radius:18px !important; overflow:hidden !important; }
+.stApp .st-key-workspace [data-testid="stImage"] img { height:clamp(220px,25vh,320px) !important; object-fit:contain !important; }
+.stApp [class*="st-key-ll-motion-runtime"] { width:1px !important; height:1px !important; min-width:1px !important; min-height:1px !important; max-width:1px !important; max-height:1px !important; overflow:hidden !important; opacity:0 !important; pointer-events:none !important; position:fixed !important; left:-10px !important; top:-10px !important; clip-path:inset(50%) !important; }
+.stApp [class*="st-key-ll-motion-runtime"] iframe { width:1px !important; height:1px !important; border:0 !important; }
+.ll-v10-scan-frame { position:relative !important; overflow:hidden !important; isolation:isolate !important; }
+.ll-v10-scan-overlay {
+  position:absolute !important; inset:0 !important; z-index:20 !important; overflow:hidden !important;
+  pointer-events:none !important; border-radius:inherit !important;
+  background:linear-gradient(180deg,rgba(10,76,92,.025),transparent 38%,rgba(10,76,92,.02));
+}
+.ll-v10-scan-grid {
+  position:absolute !important; inset:0 !important; opacity:0 !important;
+  background-image:linear-gradient(rgba(46,221,213,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(46,221,213,.10) 1px,transparent 1px);
+  background-size:100% 18px,18px 100%; mix-blend-mode:screen !important;
+}
+.ll-v10-scan-beam {
+  position:absolute !important; top:0 !important; left:-4% !important; width:108% !important; height:48px !important;
+  opacity:0 !important; pointer-events:none !important;
+  background:linear-gradient(180deg,transparent 0%,rgba(28,205,206,.05) 18%,rgba(30,222,224,.23) 72%,rgba(255,255,255,.86) 96%,rgba(24,194,207,.20) 100%);
+  border-bottom:1px solid rgba(255,255,255,.98) !important;
+  box-shadow:0 5px 18px rgba(31,207,211,.48),0 0 28px rgba(79,221,229,.36) !important;
+}
+.ll-v10-scan-beam i {
+  position:absolute !important; left:0 !important; right:0 !important; bottom:-2px !important; height:3px !important;
+  background:#eaffff !important; box-shadow:0 0 8px 3px rgba(225,255,255,.96),0 0 22px 6px rgba(38,218,220,.88) !important;
+}
+.ll-v10-scan-hud {
+  position:absolute !important; top:10px !important; right:10px !important; z-index:2 !important;
+  padding:5px 9px !important; border:1px solid rgba(255,255,255,.72) !important; border-radius:999px !important;
+  color:#f4ffff !important; background:rgba(8,62,76,.76) !important;
+  -webkit-backdrop-filter:blur(12px) !important; backdrop-filter:blur(12px) !important;
+  font-size:9px !important; font-weight:850 !important; letter-spacing:.12em !important;
+  text-shadow:0 1px 5px rgba(0,0,0,.3) !important;
+}
+.ll-v10-scan-complete { box-shadow:0 0 0 1px rgba(65,161,157,.24),0 12px 28px -20px rgba(29,91,104,.42) !important; }
+
+
+/* -------------------------------------------------------------------------
+   LesionLink v11 — judge-ready always-on motion, balanced labels/panels,
+   baseline bar count-up, and full-sequence scroll gating.
+   ------------------------------------------------------------------------- */
+
+/* There is intentionally no Motion switch in the public Research Demo. */
+.stApp .st-key-ll-motion-runtime-v11 {
+  position:fixed !important; right:0 !important; bottom:0 !important;
+  width:1px !important; height:1px !important; min-width:1px !important; min-height:1px !important;
+  max-width:1px !important; max-height:1px !important; overflow:hidden !important;
+  opacity:0 !important; pointer-events:none !important; clip-path:inset(50%) !important;
+  z-index:-1 !important; margin:0 !important; padding:0 !important; contain:strict !important;
+}
+.stApp .st-key-ll-motion-runtime-v11 iframe {
+  display:block !important; width:1px !important; height:1px !important;
+  min-width:1px !important; min-height:1px !important; border:0 !important;
+}
+
+/* The real Streamlit select label stays inside its own widget wrapper; this
+   prevents the detached-label alignment drift after a case selection rerun. */
+.stApp .st-key-demo_case [data-testid="stWidgetLabel"] {
+  display:flex !important; align-items:center !important; width:100% !important;
+  margin:0 0 9px !important; padding:0 0 0 18px !important;
+  box-sizing:border-box !important; position:relative !important; inset:auto !important;
+  transform:none !important; background:transparent !important;
+}
+.stApp .st-key-demo_case [data-testid="stWidgetLabel"] p {
+  margin:0 !important; padding:0 !important; color:#486575 !important;
+  font-size:13px !important; font-weight:680 !important; line-height:1.4 !important;
+}
+.stApp .st-key-demo_case [data-testid="stSelectbox"] { margin:0 !important; width:100% !important; }
+.stApp .st-key-demo_case [data-testid="stSelectbox"] [role="group"] {
+  width:100% !important; min-height:52px !important; height:52px !important;
+  overflow:hidden !important; border:1px solid rgba(93,133,148,.42) !important;
+  border-radius:15px !important; background:rgba(255,255,255,.82) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.98),0 4px 14px rgba(36,79,96,.07) !important;
+  backdrop-filter:blur(20px) saturate(180%) !important;
+}
+.stApp .st-key-demo_case [data-testid="stSelectbox"] input {
+  color:#17384b !important; -webkit-text-fill-color:#17384b !important;
+  background:transparent !important; padding-left:16px !important;
+}
+.stApp .st-key-demo_case [data-testid="stSelectbox"] button[aria-label="Open"] {
+  min-width:48px !important; width:48px !important; height:50px !important;
+  background:rgba(235,247,247,.82) !important; color:#285b6b !important;
+  border-left:1px solid rgba(93,133,148,.18) !important;
+}
+
+/* Give every light glass panel room for its text on Evaluation and About. */
+.evaluation-dashboard { gap:30px !important; }
+.evaluation-dashboard .protocol { gap:24px !important; }
+.evaluation-dashboard .protocol section,
+.evaluation-dashboard .metric-group,
+.evaluation-dashboard .baseline-panel,
+.evaluation-dashboard .paired-panel {
+  padding:clamp(28px,3vw,42px) !important;
+  border-radius:25px !important;
+  box-sizing:border-box !important;
+}
+.evaluation-dashboard .metric-row { gap:clamp(26px,2.8vw,40px) !important; margin-top:28px !important; }
+.evaluation-dashboard .metric { padding:6px 20px !important; }
+.evaluation-dashboard .baseline-bars { gap:20px !important; margin:28px 0 16px !important; }
+.evaluation-dashboard .bar-track { height:18px !important; border-radius:999px !important; }
+.evaluation-dashboard .bar-track i { border-radius:999px !important; will-change:width; }
+.evaluation-dashboard .paired-table-wrap { margin:24px 0 14px !important; }
+.evaluation-dashboard .methodology { margin-top:2px !important; }
+.stApp .editorial {
+  padding:clamp(30px,3.2vw,46px) !important;
+  gap:30px clamp(30px,3.5vw,48px) !important;
+  border-radius:26px !important; box-sizing:border-box !important;
+}
+.stApp .editorial header { padding:0 0 24px !important; margin:0 !important; }
+.stApp .editorial section { padding:5px 4px 8px !important; }
+.stApp [class*="st-key-dataset-attribution-"] { margin-top:42px !important; }
+.stApp [class*="st-key-dataset-attribution-"] [data-testid="stExpander"] { padding:5px !important; }
+
+/* Match the same complete entrance motion on the first page and later pages. */
+.stApp [class*="st-key-page-content-"] { transform-origin:50% 0%; will-change:transform,opacity,filter; }
+.stApp .hero-kicker, .stApp .demo-head, .stApp .hero-subtitle,
+.stApp .evaluation-dashboard, .stApp .editorial { backface-visibility:hidden; }
+/* Baseline fill has its final inline width as a no-JavaScript fallback.
+   The browser runtime resets it to zero when its panel enters view. */
+.evaluation-dashboard .bar-fill { transition:none !important; will-change:width; }
+.evaluation-dashboard .count-up { font-variant-numeric:tabular-nums; }
+
+/* Scan beam overlays: continuous vertical travel across each actual image. */
+.ll-v11-scan-frame { position:relative !important; overflow:hidden !important; isolation:isolate !important; }
+.ll-v11-scan-overlay {
+  position:absolute !important; inset:0 !important; z-index:30 !important; overflow:hidden !important;
+  pointer-events:none !important; border-radius:inherit !important;
+  background:linear-gradient(180deg,rgba(15,83,97,.035),transparent 35%,rgba(15,83,97,.025));
+}
+.ll-v11-scan-grid {
+  position:absolute !important; inset:0 !important; opacity:0 !important;
+  background-image:linear-gradient(rgba(46,221,213,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(46,221,213,.10) 1px,transparent 1px);
+  background-size:100% 18px,18px 100%; mix-blend-mode:screen !important;
+}
+.ll-v11-scan-beam {
+  position:absolute !important; top:0 !important; left:-4% !important; width:108% !important;
+  height:50px !important; opacity:0 !important; pointer-events:none !important;
+  background:linear-gradient(180deg,transparent 0%,rgba(28,205,206,.07) 20%,rgba(30,222,224,.24) 72%,rgba(255,255,255,.9) 96%,rgba(24,194,207,.2) 100%);
+  border-bottom:1px solid rgba(255,255,255,.98) !important;
+  box-shadow:0 5px 18px rgba(31,207,211,.48),0 0 28px rgba(79,221,229,.42) !important;
+}
+.ll-v11-scan-beam i { position:absolute !important; left:0 !important; right:0 !important; bottom:-2px !important; height:3px !important; background:#eaffff !important; box-shadow:0 0 8px 3px rgba(225,255,255,.98),0 0 22px 6px rgba(38,218,220,.9) !important; }
+.ll-v11-scan-hud {
+  position:absolute !important; top:10px !important; right:10px !important; z-index:35 !important;
+  padding:5px 9px !important; border:1px solid rgba(255,255,255,.76) !important; border-radius:999px !important;
+  color:#f4ffff !important; background:rgba(8,62,76,.80) !important;
+  backdrop-filter:blur(12px) !important; font-size:9px !important; font-weight:850 !important; letter-spacing:.12em !important;
+  text-shadow:0 1px 5px rgba(0,0,0,.3) !important;
+}
+.ll-v11-card-scan-active { outline:2px solid rgba(56,190,187,.72) !important; outline-offset:3px !important; }
+.ll-v11-card-scan-complete { box-shadow:0 0 0 1px rgba(65,161,157,.25),0 12px 28px -20px rgba(29,91,104,.42) !important; }
+
+/* The page stays locked to the Find action until the entire result sequence ends. */
+html.lesionlink-scroll-gated, html.lesionlink-scroll-gated body {
+  overscroll-behavior-y:contain !important;
+  scrollbar-gutter:stable;
+}
+html.lesionlink-scroll-gated { scroll-behavior:auto !important; }
+html.lesionlink-scroll-gated body { touch-action:pan-x pan-y !important; }
+
+@media (max-width:700px) {
+  .evaluation-dashboard .protocol section,
+  .evaluation-dashboard .metric-group,
+  .evaluation-dashboard .baseline-panel,
+  .evaluation-dashboard .paired-panel,
+  .stApp .editorial { padding:24px !important; }
+  .stApp .editorial { gap:20px !important; }
+}
+
+
+/* v12 — case label inset and no jump on selection reruns. */
+.stApp .st-key-demo_case [data-testid="stWidgetLabel"] {
+  padding-left:30px !important;
+  margin:0 0 12px !important;
+  min-height:20px !important;
+  align-items:center !important;
+}
+.stApp .st-key-demo_case [data-testid="stWidgetLabel"] p {
+  padding-left:0 !important;
+  line-height:20px !important;
+}
+.stApp .st-key-demo_case [data-testid="stSelectbox"] { margin-top:0 !important; }
+
+/* v12 — always-on motion, never hidden by a user-facing switch. */
+.stApp [class*="st-key-page-content-"] { transform-origin:50% 0%; }
+.stApp .st-key-workspace { scroll-margin-top:24px; }
+.stApp [class*="st-key-dataset-attribution-"] { margin-top:44px !important; }
+html.lesionlink-scroll-gated { overscroll-behavior-y:contain !important; }
+html.lesionlink-scroll-gated body { overscroll-behavior-y:contain !important; }
+
+
+/* Runtime controller v12 remains inert and occupies no visible layout space. */
+.stApp .st-key-ll-motion-runtime-v12 {
+  position:fixed !important; right:0 !important; bottom:0 !important;
+  width:1px !important; height:1px !important; min-width:1px !important; min-height:1px !important;
+  max-width:1px !important; max-height:1px !important; overflow:hidden !important;
+  opacity:0 !important; pointer-events:none !important; clip-path:inset(50%) !important;
+  z-index:-1 !important; margin:0 !important; padding:0 !important; contain:strict !important;
+}
+.stApp .st-key-ll-motion-runtime-v12 iframe {
+  display:block !important; width:1px !important; height:1px !important;
+  min-width:1px !important; min-height:1px !important; border:0 !important;
+}
+
+
+/* ======================================================================
+   LesionLink v14 — deterministic query layout and scroll-based section reveals
+   ====================================================================== */
+:root {
+  --ll-motion-ease: cubic-bezier(.22,1,.36,1);
+}
+
+/* Explicit grid prevents Streamlit column sizing from pulling the case control
+   out of the right-hand panel on reruns or different viewport widths. */
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"] {
+  display:grid !important;
+  grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr) !important;
+  align-items:center !important;
+  gap:clamp(30px,4vw,64px) !important;
+  width:100% !important;
+}
+.stApp .st-key-workspace [data-testid="stColumn"] {
+  width:auto !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  flex:unset !important;
+}
+.stApp .st-key-workspace .st-key-case-controls {
+  width:100% !important;
+  max-width:100% !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:clamp(8px,1.3vw,18px) !important;
+  border:1px solid rgba(255,255,255,.54) !important;
+  border-radius:20px !important;
+  background:rgba(255,255,255,.20) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.5) !important;
+}
+.stApp .case-select-label {
+  display:flex !important;
+  align-items:center !important;
+  width:100% !important;
+  min-height:23px !important;
+  margin:2px 0 10px !important;
+  padding:0 0 0 22px !important;
+  box-sizing:border-box !important;
+  color:#405e70 !important;
+  font-size:14px !important;
+  font-weight:700 !important;
+  line-height:1.45 !important;
+  letter-spacing:.005em !important;
+}
+.stApp .st-key-demo_case,
+.stApp .st-key-demo_case [data-testid="stSelectbox"] {
+  width:100% !important;
+  min-width:0 !important;
+  margin:0 !important;
+}
+.stApp .st-key-demo_case [data-testid="stWidgetLabel"] { display:none !important; }
+.stApp .st-key-demo_case [data-testid="stSelectbox"] [role="group"] {
+  width:100% !important;
+  min-height:52px !important;
+  border:1px solid rgba(94,132,148,.38) !important;
+  border-radius:15px !important;
+  overflow:hidden !important;
+  background:rgba(255,255,255,.84) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.96),0 6px 18px rgba(36,79,96,.07) !important;
+  backdrop-filter:blur(22px) saturate(180%) !important;
+}
+.stApp .st-key-demo_case input,
+.stApp .st-key-demo_case [role="combobox"] input {
+  color:#17384b !important;
+  -webkit-text-fill-color:#17384b !important;
+  background:transparent !important;
+  padding-left:16px !important;
+}
+.stApp .st-key-demo_case button[aria-label="Open"] {
+  width:48px !important;
+  min-width:48px !important;
+  height:50px !important;
+  color:#285b6b !important;
+  background:rgba(228,244,243,.9) !important;
+  border-left:1px solid rgba(93,133,148,.18) !important;
+}
+.stApp .st-key-workspace .image-label {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  min-height:32px !important;
+  margin:0 0 12px !important;
+  padding:0 4px !important;
+}
+.stApp .st-key-workspace .image-label b { line-height:1.4 !important; }
+.stApp .st-key-workspace .image-label span { margin-left:auto !important; }
+
+/* First-paint page animation is emitted immediately before the keyed page DOM
+   by app.py. Never animate individual hero text after it has already painted. */
+.stApp [class*="st-key-page-content-"] {
+  transform-origin:50% 0%;
+  backface-visibility:hidden;
+}
+
+/* Reveal each Model Evaluation topic only as it enters the viewport. Native
+   scroll-driven animations work in current Chromium/Edge; unsupported browsers
+   keep content visible and use the IntersectionObserver fallback in runtime. */
+.scroll-reveal {
+  transform-origin:50% 50%;
+  backface-visibility:hidden;
+}
+@keyframes lesionlink-scroll-reveal-v14 {
+  from { opacity:0; transform:translate3d(0,34px,0) scale(.99); filter:blur(2.5px); }
+  to   { opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0); }
+}
+@supports (animation-timeline:view()) {
+  .evaluation-dashboard .scroll-reveal,
+  .stApp [class*="st-key-evaluation-hero-"],
+  .stApp .editorial .scroll-reveal,
+  .stApp [class*="st-key-dataset-attribution-"] {
+    animation:lesionlink-scroll-reveal-v14 1s linear both !important;
+    animation-timeline:view() !important;
+    animation-range:entry 0% entry 62% !important;
+  }
+}
+
+/* Improve the balance of the label/image row and prevent the query frame from
+   exceeding the workspace's rounded border at common laptop viewport heights. */
+.stApp .st-key-workspace [data-testid="stImage"] {
+  width:100% !important;
+  border-radius:18px !important;
+  overflow:hidden !important;
+}
+.stApp .st-key-workspace [data-testid="stImage"] img {
+  width:100% !important;
+  height:clamp(220px,27vh,310px) !important;
+  object-fit:contain !important;
+  border-radius:16px !important;
+}
+@media(max-width:900px) {
+  .stApp .st-key-workspace [data-testid="stHorizontalBlock"] {
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:22px !important;
+  }
+  .stApp .st-key-workspace [data-testid="stColumn"] { width:100% !important; }
+  .stApp .st-key-workspace .st-key-case-controls { padding:8px 2px !important; }
+  .stApp .st-key-workspace [data-testid="stImage"] img { height:clamp(190px,42vh,300px) !important; }
+}
+@media(max-width:560px) {
+  .stApp .case-select-label { padding-left:12px !important; }
+  .stApp .st-key-workspace { padding:18px !important; }
+}
+
+.stApp .st-key-ll-motion-runtime-v14 {
+  position:fixed !important; right:0 !important; bottom:0 !important;
+  width:1px !important; height:1px !important; min-width:1px !important; min-height:1px !important;
+  max-width:1px !important; max-height:1px !important; overflow:hidden !important;
+  opacity:0 !important; pointer-events:none !important; clip-path:inset(50%) !important;
+  z-index:-1 !important; margin:0 !important; padding:0 !important; contain:strict !important;
+}
+.stApp .st-key-ll-motion-runtime-v14 iframe {
+  display:block !important; width:1px !important; height:1px !important;
+  min-width:1px !important; min-height:1px !important; border:0 !important;
+}
+
+
+/* ======================================================================
+   LesionLink v14 — native case label, true column placement, robust reveal,
+   and scroll reset on section navigation.
+   ====================================================================== */
+:root { --ll-v14-ease: cubic-bezier(.22,1,.36,1); }
+
+/* Use Streamlit's own flex columns; target each column by its keyed content.
+   This avoids the earlier broad grid override that could affect nested blocks. */
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"] {
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  gap:clamp(24px,3.6vw,58px) !important;
+  width:100% !important;
+}
+.stApp .st-key-workspace [data-testid="stColumn"] {
+  min-width:0 !important;
+  max-width:100% !important;
+  width:auto !important;
+}
+.stApp .st-key-workspace [data-testid="stColumn"]:has(.st-key-query-pane) {
+  flex:1.08 1 0% !important;
+}
+.stApp .st-key-workspace [data-testid="stColumn"]:has(.st-key-case-controls) {
+  flex:.92 1 0% !important;
+}
+.stApp .st-key-workspace .st-key-query-pane,
+.stApp .st-key-workspace .st-key-case-controls {
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+}
+.stApp .st-key-workspace .st-key-case-controls {
+  padding:clamp(16px,2vw,26px) !important;
+  border:1px solid rgba(255,255,255,.74) !important;
+  border-radius:22px !important;
+  background:rgba(255,255,255,.36) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.72),0 12px 32px rgba(34,78,94,.07) !important;
+  backdrop-filter:blur(18px) saturate(170%) !important;
+}
+
+/* Native selectbox label remains inside its widget and therefore cannot drift. */
+.stApp .st-key-demo_case { width:100% !important; margin:0 !important; }
+.stApp .st-key-demo_case [data-testid="stWidgetLabel"] {
+  display:flex !important;
+  align-items:center !important;
+  min-height:24px !important;
+  margin:0 0 9px !important;
+  padding:0 0 0 22px !important;
+  color:#405e70 !important;
+  font-size:14px !important;
+  font-weight:700 !important;
+  line-height:1.45 !important;
+}
+.stApp .st-key-demo_case [data-testid="stWidgetLabel"] p { margin:0 !important; }
+.stApp .st-key-demo_case [data-testid="stSelectbox"] { width:100% !important; margin:0 !important; }
+.stApp .st-key-demo_case [data-testid="stSelectbox"] [role="group"] {
+  width:100% !important;
+  min-height:52px !important;
+  border:1px solid rgba(94,132,148,.38) !important;
+  border-radius:15px !important;
+  overflow:hidden !important;
+  background:rgba(255,255,255,.88) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.96),0 6px 18px rgba(36,79,96,.07) !important;
+  backdrop-filter:blur(22px) saturate(180%) !important;
+}
+.stApp .st-key-demo_case input,
+.stApp .st-key-demo_case [role="combobox"] input {
+  color:#17384b !important;
+  -webkit-text-fill-color:#17384b !important;
+  background:transparent !important;
+  padding-left:16px !important;
+}
+.stApp .st-key-demo_case button[aria-label="Open"] {
+  width:48px !important; min-width:48px !important; height:50px !important;
+  color:#285b6b !important; background:rgba(228,244,243,.9) !important;
+  border-left:1px solid rgba(93,133,148,.18) !important;
+}
+
+/* Give the first line, image and earlier-visit chip one balanced baseline. */
+.stApp .st-key-query-pane .image-label {
+  display:flex !important; align-items:center !important; justify-content:space-between !important;
+  min-height:34px !important; margin:0 0 14px !important; padding:0 6px !important;
+}
+.stApp .st-key-query-pane .image-label b { line-height:1.4 !important; }
+.stApp .st-key-query-pane .image-label span { margin-left:auto !important; }
+.stApp .st-key-query-pane [data-testid="stImage"] { width:100% !important; overflow:hidden !important; border-radius:18px !important; }
+.stApp .st-key-query-pane [data-testid="stImage"] img {
+  display:block !important; width:100% !important; height:clamp(225px,27vh,315px) !important;
+  object-fit:contain !important; border-radius:16px !important;
+}
+@media(max-width:900px) {
+  .stApp .st-key-workspace [data-testid="stHorizontalBlock"] { flex-direction:column !important; gap:22px !important; }
+  .stApp .st-key-workspace [data-testid="stColumn"]:has(.st-key-query-pane),
+  .stApp .st-key-workspace [data-testid="stColumn"]:has(.st-key-case-controls) { flex:1 1 auto !important; width:100% !important; }
+  .stApp .st-key-query-pane [data-testid="stImage"] img { height:clamp(190px,38vh,290px) !important; }
+}
+
+/* v14 scroll reveal: IntersectionObserver exclusively drives per-panel motion.
+   It uses the nearest real scroll root supplied by Streamlit. */
+@keyframes ll-v14-reveal-failsafe {
+  to { opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0); }
+}
+.stApp [class*="st-key-page-content-"] .scroll-reveal,
+.stApp [class*="st-key-page-content-"] [class*="st-key-evaluation-hero-"],
+.stApp [class*="st-key-page-content-"] [class*="st-key-dataset-attribution-"] {
+  opacity:0;
+  transform:translate3d(0,32px,0) scale(.99);
+  filter:blur(2.5px);
+  will-change:opacity,transform,filter;
+  animation:ll-v14-reveal-failsafe .35s 7s forwards;
+}
+.stApp [class*="st-key-page-content-"] .scroll-reveal.ll-v14-reveal-pending,
+.stApp [class*="st-key-page-content-"] [class*="st-key-evaluation-hero-"].ll-v14-reveal-pending,
+.stApp [class*="st-key-page-content-"] [class*="st-key-dataset-attribution-"].ll-v14-reveal-pending {
+  opacity:0; transform:translate3d(0,32px,0) scale(.99); filter:blur(2.5px);
+  animation:none !important;
+}
+.stApp [class*="st-key-page-content-"] .scroll-reveal.ll-v14-reveal-visible,
+.stApp [class*="st-key-page-content-"] [class*="st-key-evaluation-hero-"].ll-v14-reveal-visible,
+.stApp [class*="st-key-page-content-"] [class*="st-key-dataset-attribution-"].ll-v14-reveal-visible {
+  opacity:1; transform:none; filter:none; animation:none !important;
+}
+/* Ensure v13's CSS view-timeline animation cannot override the v14 observer. */
+.stApp .evaluation-dashboard .scroll-reveal,
+.stApp .editorial .scroll-reveal,
+.stApp [class*="st-key-evaluation-hero-"],
+.stApp [class*="st-key-dataset-attribution-"] {
+  animation-timeline:auto !important;
+  animation-range:normal !important;
+}
+
+/* Navigation changes always start at the top; search auto-scroll is separate. */
+html, body { scroll-behavior:auto !important; }
+html.ll-v14-runtime-ready { scroll-behavior:auto !important; }
+
+
+/* ======================================================================
+   LesionLink v15 — fixed in-panel case selector, smooth first-page entrance,
+   and per-section metric/bar count-up on scroll reveal.
+   ====================================================================== */
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"] {
+  display:grid !important;
+  grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr) !important;
+  align-items:center !important;
+  gap:clamp(28px,3.4vw,54px) !important;
+  width:100% !important;
+}
+.stApp .st-key-workspace [data-testid="stColumn"] {
+  width:auto !important; min-width:0 !important; max-width:100% !important;
+  flex:unset !important; position:relative !important; inset:auto !important;
+  transform:none !important; float:none !important;
+}
+.stApp .st-key-workspace .st-key-case-controls {
+  display:block !important; position:relative !important; inset:auto !important;
+  transform:none !important; float:none !important;
+  width:100% !important; min-width:0 !important; max-width:100% !important;
+  margin:0 !important; padding:clamp(18px,2vw,28px) !important;
+  box-sizing:border-box !important;
+  border:1px solid rgba(255,255,255,.76) !important;
+  border-radius:22px !important;
+  background:rgba(255,255,255,.38) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.82),0 12px 30px -22px rgba(35,79,95,.24) !important;
+  -webkit-backdrop-filter:blur(20px) saturate(175%) !important;
+  backdrop-filter:blur(20px) saturate(175%) !important;
+}
+.stApp .st-key-workspace .st-key-case-controls .ll-case-label-v15 {
+  display:flex !important; position:static !important; inset:auto !important;
+  transform:none !important; float:none !important; align-self:stretch !important;
+  width:100% !important; min-height:23px !important;
+  margin:4px 0 10px !important; padding:0 0 0 22px !important;
+  box-sizing:border-box !important;
+  color:#405e70 !important; font-size:14px !important; font-weight:700 !important;
+  line-height:1.45 !important; letter-spacing:.005em !important;
+}
+.stApp .st-key-workspace .st-key-case-controls .st-key-demo_case {
+  display:block !important; position:static !important; inset:auto !important;
+  transform:none !important; float:none !important; clear:both !important;
+  align-self:stretch !important; width:100% !important; min-width:0 !important;
+  max-width:100% !important; margin:0 !important; padding:0 !important;
+}
+.stApp .st-key-workspace .st-key-case-controls .st-key-demo_case [data-testid="stWidgetLabel"] {
+  display:none !important;
+}
+.stApp .st-key-workspace .st-key-case-controls .st-key-demo_case [data-testid="stSelectbox"] {
+  display:block !important; position:static !important; inset:auto !important;
+  transform:none !important; width:100% !important; min-width:0 !important;
+  max-width:100% !important; margin:0 !important; padding:0 !important;
+}
+.stApp .st-key-workspace .st-key-case-controls .st-key-demo_case [role="group"] {
+  display:flex !important; align-items:stretch !important; width:100% !important;
+  min-height:52px !important; height:52px !important; box-sizing:border-box !important;
+  border:1px solid rgba(94,132,148,.38) !important; border-radius:15px !important;
+  overflow:hidden !important; background:rgba(255,255,255,.88) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.96),0 6px 18px rgba(36,79,96,.07) !important;
+  -webkit-backdrop-filter:blur(22px) saturate(180%) !important;
+  backdrop-filter:blur(22px) saturate(180%) !important;
+}
+.stApp .st-key-workspace .st-key-case-controls .st-key-demo_case input {
+  min-width:0 !important; color:#17384b !important;
+  -webkit-text-fill-color:#17384b !important; background:transparent !important;
+  padding:0 16px !important;
+}
+.stApp .st-key-workspace .st-key-case-controls .st-key-demo_case button[aria-label="Open"] {
+  flex:0 0 48px !important; width:48px !important; min-width:48px !important;
+  height:50px !important; color:#285b6b !important;
+  background:rgba(228,244,243,.9) !important;
+  border-left:1px solid rgba(93,133,148,.18) !important;
+}
+.stApp .st-key-query-pane .image-label {
+  display:flex !important; align-items:center !important; justify-content:space-between !important;
+  width:100% !important; min-height:38px !important; margin:0 0 14px !important;
+  padding:0 12px !important; box-sizing:border-box !important;
+}
+.stApp .st-key-query-pane .image-label b { flex:0 0 auto !important; }
+.stApp .st-key-query-pane .image-label span { margin-left:auto !important; }
+@media(max-width:1000px) {
+  .stApp .st-key-workspace [data-testid="stHorizontalBlock"] {
+    grid-template-columns:minmax(0,1fr) !important; gap:22px !important;
+  }
+  .stApp .st-key-workspace [data-testid="stColumn"] { width:100% !important; }
+}
+
+/* The metric animation starts from zero on panel entry, not when the page is
+   initially rendered off-screen. These rules keep all tracks visibly empty. */
+.stApp .evaluation-dashboard .bar-track { overflow:hidden !important; }
+.stApp .evaluation-dashboard .bar-track .bar-fill {
+  display:block !important; width:0%; height:100% !important;
+  transition:none !important; will-change:width !important;
+  transform-origin:left center !important;
+}
+.stApp .evaluation-dashboard .count-up { font-variant-numeric:tabular-nums !important; }
+
+/* First-page entrance is emitted before the keyed page DOM by app.py. */
+.stApp [class*="st-key-page-content-"] { backface-visibility:hidden !important; }
+
+
+/* ======================================================================
+   LesionLink v16 — deterministic two-column case layout and complete home
+   entrance. The Evaluation and About visual systems from v15 are preserved.
+   ====================================================================== */
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"] {
+  display:grid !important;
+  grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr) !important;
+  align-items:stretch !important;
+  justify-content:stretch !important;
+  gap:clamp(30px,3.8vw,58px) !important;
+  width:100% !important;
+}
+.stApp .st-key-workspace [data-testid="stColumn"] {
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  align-self:stretch !important;
+  position:relative !important;
+  inset:auto !important;
+  float:none !important;
+  transform:none !important;
+  width:auto !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  flex:none !important;
+  box-sizing:border-box !important;
+}
+/* Pin the query pane to the left and the entire case form to the right. */
+.stApp .st-key-workspace [data-testid="stColumn"]:has(.st-key-query-pane) {
+  grid-column:1 !important;
+  grid-row:1 !important;
+  min-width:0 !important;
+}
+.stApp .st-key-workspace [data-testid="stColumn"]:has(.st-key-demo_case) {
+  grid-column:2 !important;
+  grid-row:1 !important;
+  min-width:0 !important;
+  padding:clamp(22px,2.3vw,34px) !important;
+  border:1px solid rgba(255,255,255,.62) !important;
+  border-radius:24px !important;
+  background:rgba(255,255,255,.34) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.78),0 14px 34px -26px rgba(34,77,94,.25) !important;
+  -webkit-backdrop-filter:blur(22px) saturate(175%) !important;
+  backdrop-filter:blur(22px) saturate(175%) !important;
+}
+.stApp .st-key-workspace [data-testid="stColumn"]:has(.st-key-demo_case) > div,
+.stApp .st-key-workspace [data-testid="stColumn"]:has(.st-key-demo_case) [data-testid="stVerticalBlock"] {
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
+}
+/* Use Streamlit's native label, which remains bound to its selectbox on reruns. */
+.stApp .st-key-workspace .st-key-demo_case {
+  display:block !important;
+  position:relative !important;
+  inset:auto !important;
+  float:none !important;
+  transform:none !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  margin:8px 0 0 !important;
+  padding:0 !important;
+  box-sizing:border-box !important;
+}
+.stApp .st-key-workspace .st-key-demo_case [data-testid="stWidgetLabel"] {
+  display:flex !important;
+  position:static !important;
+  inset:auto !important;
+  transform:none !important;
+  align-items:center !important;
+  width:100% !important;
+  min-height:24px !important;
+  margin:0 0 10px !important;
+  padding:0 0 0 18px !important;
+  box-sizing:border-box !important;
+  color:#405e70 !important;
+  background:transparent !important;
+  text-align:left !important;
+  line-height:1.45 !important;
+}
+.stApp .st-key-workspace .st-key-demo_case [data-testid="stWidgetLabel"] p {
+  margin:0 !important;
+  padding:0 !important;
+  color:#405e70 !important;
+  font-size:14px !important;
+  font-weight:700 !important;
+  line-height:1.45 !important;
+  text-align:left !important;
+}
+.stApp .st-key-workspace .st-key-demo_case [data-testid="stSelectbox"],
+.stApp .st-key-workspace .st-key-demo_case [data-testid="stSelectbox"] [role="group"] {
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
+}
+.stApp .st-key-workspace .st-key-demo_case [data-testid="stSelectbox"] [role="group"] {
+  min-height:54px !important;
+  height:54px !important;
+  display:flex !important;
+  align-items:stretch !important;
+  border:1px solid rgba(94,132,148,.34) !important;
+  border-radius:16px !important;
+  overflow:hidden !important;
+  background:rgba(255,255,255,.86) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.98),0 7px 18px rgba(36,79,96,.065) !important;
+  -webkit-backdrop-filter:blur(22px) saturate(180%) !important;
+  backdrop-filter:blur(22px) saturate(180%) !important;
+}
+.stApp .st-key-workspace .st-key-demo_case input {
+  min-width:0 !important;
+  padding:0 17px !important;
+  color:#17384b !important;
+  -webkit-text-fill-color:#17384b !important;
+  background:transparent !important;
+  font-size:14px !important;
+}
+.stApp .st-key-workspace .st-key-demo_case button[aria-label="Open"] {
+  flex:0 0 48px !important;
+  width:48px !important;
+  min-width:48px !important;
+  height:52px !important;
+  color:#285b6b !important;
+  background:rgba(226,244,243,.84) !important;
+  border-left:1px solid rgba(93,133,148,.16) !important;
+}
+.stApp .st-key-workspace .st-key-demo_case button[aria-label="Open"] svg {
+  color:#285b6b !important;
+  fill:#285b6b !important;
+}
+.stApp .st-key-workspace .control-description { margin-top:18px !important; }
+.stApp .st-key-workspace [class*="st-key-find_similar_images"] { margin-top:18px !important; }
+.stApp .st-key-query-pane .image-label {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  width:100% !important;
+  min-height:42px !important;
+  margin:0 0 14px !important;
+  padding:0 10px !important;
+  box-sizing:border-box !important;
+}
+.stApp .st-key-query-pane .image-label b { line-height:1.35 !important; }
+.stApp .st-key-query-pane .image-label span { margin-left:auto !important; }
+@media (max-width:1000px) {
+  .stApp .st-key-workspace [data-testid="stHorizontalBlock"] {
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:22px !important;
+  }
+  .stApp .st-key-workspace [data-testid="stColumn"]:has(.st-key-query-pane) { grid-column:1 !important; grid-row:1 !important; }
+  .stApp .st-key-workspace [data-testid="stColumn"]:has(.st-key-demo_case) { grid-column:1 !important; grid-row:2 !important; }
+}
+/* Explicitly retain the first page's complete, coordinated entrance. */
+.stApp .st-key-page-content-0 .demo-head,
+.stApp [class*="st-key-page-content-"] .demo-head {
+  backface-visibility:hidden !important;
+  will-change:opacity,transform,filter !important;
+}
+
+
+/* ======================================================================
+   LesionLink v17 — deterministic first-page layout and light disclosure.
+   These rules intentionally override legacy :has()/grid declarations from
+   earlier patches. The two Streamlit columns are ordered in Python, so the
+   right-hand controls are targeted by direct child position, not by searching
+   for a nested widget class that may change between Streamlit DOM versions.
+   ====================================================================== */
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"] {
+  display:grid !important;
+  grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr) !important;
+  grid-auto-flow:row !important;
+  align-items:stretch !important;
+  justify-content:stretch !important;
+  gap:clamp(24px,3.2vw,48px) !important;
+  width:100% !important;
+}
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(1) {
+  grid-column:1 !important;
+  grid-row:1 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  min-width:0 !important;
+  width:auto !important;
+  max-width:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+  position:relative !important;
+  inset:auto !important;
+  transform:none !important;
+}
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) {
+  grid-column:2 !important;
+  grid-row:1 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  min-width:0 !important;
+  width:auto !important;
+  max-width:100% !important;
+  margin:0 !important;
+  padding:clamp(24px,2.6vw,38px) !important;
+  box-sizing:border-box !important;
+  position:relative !important;
+  inset:auto !important;
+  transform:none !important;
+  border:1px solid rgba(255,255,255,.66) !important;
+  border-radius:24px !important;
+  background:rgba(255,255,255,.34) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.78),0 14px 34px -26px rgba(34,77,94,.25) !important;
+  -webkit-backdrop-filter:blur(22px) saturate(175%) !important;
+  backdrop-filter:blur(22px) saturate(175%) !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-panel {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  justify-content:center !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+  box-sizing:border-box !important;
+  position:static !important;
+  inset:auto !important;
+  transform:none !important;
+  float:none !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-panel > [data-testid="stVerticalBlock"] {
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-panel .ll-case-label-v17 {
+  display:block !important;
+  width:100% !important;
+  min-height:24px !important;
+  margin:16px 0 9px !important;
+  padding:0 0 0 20px !important;
+  box-sizing:border-box !important;
+  position:static !important;
+  inset:auto !important;
+  transform:none !important;
+  float:none !important;
+  clear:both !important;
+  color:#405e70 !important;
+  font-size:14px !important;
+  font-weight:720 !important;
+  line-height:1.45 !important;
+  letter-spacing:.005em !important;
+  text-align:left !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-panel .st-key-demo_case {
+  display:block !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+  position:static !important;
+  inset:auto !important;
+  transform:none !important;
+  float:none !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-panel .st-key-demo_case [data-testid="stWidgetLabel"] {
+  display:none !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-panel .st-key-demo_case [data-testid="stSelectbox"],
+.stApp .st-key-workspace .st-key-case-controls-panel .st-key-demo_case [data-testid="stSelectbox"] [role="group"],
+.stApp .st-key-workspace .st-key-case-controls-panel .st-key-demo_case [role="combobox"] {
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-panel .st-key-demo_case [data-testid="stSelectbox"] [role="group"] {
+  min-height:54px !important;
+  height:54px !important;
+  display:flex !important;
+  align-items:stretch !important;
+  overflow:hidden !important;
+  border:1px solid rgba(94,132,148,.32) !important;
+  border-radius:16px !important;
+  background:rgba(255,255,255,.86) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.98),0 7px 18px rgba(36,79,96,.065) !important;
+  -webkit-backdrop-filter:blur(22px) saturate(180%) !important;
+  backdrop-filter:blur(22px) saturate(180%) !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-panel .st-key-demo_case input {
+  min-width:0 !important;
+  padding:0 17px !important;
+  color:#17384b !important;
+  -webkit-text-fill-color:#17384b !important;
+  background:transparent !important;
+  font-size:14px !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-panel .st-key-demo_case button[aria-label="Open"] {
+  flex:0 0 48px !important;
+  width:48px !important;
+  min-width:48px !important;
+  height:52px !important;
+  color:#285b6b !important;
+  background:rgba(226,244,243,.84) !important;
+  border-left:1px solid rgba(93,133,148,.16) !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-panel .st-key-demo_case button[aria-label="Open"] svg {
+  color:#285b6b !important;
+  fill:#285b6b !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-panel .control-description { margin-top:18px !important; }
+.stApp .st-key-workspace [class*="st-key-find_similar_images"] { margin-top:18px !important; }
+@media (max-width:1000px) {
+  .stApp .st-key-workspace [data-testid="stHorizontalBlock"] {
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:22px !important;
+  }
+  .stApp .st-key-workspace [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(1) {
+    grid-column:1 !important; grid-row:1 !important;
+  }
+  .stApp .st-key-workspace [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) {
+    grid-column:1 !important; grid-row:2 !important;
+  }
+}
+
+/* Native accessible disclosure replaces the dark themed Streamlit expander.
+   The header keeps the same light frosted surface in every interaction state. */
+.stApp [class*="st-key-dataset-attribution-"] {
+  display:block !important;
+  width:100% !important;
+  margin:42px 0 26px !important;
+  padding:0 !important;
+  box-sizing:border-box !important;
+}
+.stApp .ll-dataset-disclosure-v17 {
+  width:100% !important;
+  border:1px solid rgba(105,148,164,.22) !important;
+  border-radius:20px !important;
+  overflow:hidden !important;
+  background:rgba(255,255,255,.38) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 12px 30px -24px rgba(38,76,93,.26) !important;
+  -webkit-backdrop-filter:blur(22px) saturate(175%) !important;
+  backdrop-filter:blur(22px) saturate(175%) !important;
+}
+.stApp .ll-dataset-details-v17 { width:100% !important; }
+.stApp .ll-dataset-details-v17 > summary,
+.stApp .ll-dataset-details-v17[open] > summary,
+.stApp .ll-dataset-details-v17 > summary:hover,
+.stApp .ll-dataset-details-v17[open] > summary:hover,
+.stApp .ll-dataset-details-v17 > summary:active,
+.stApp .ll-dataset-details-v17[open] > summary:active,
+.stApp .ll-dataset-details-v17 > summary:focus,
+.stApp .ll-dataset-details-v17[open] > summary:focus,
+.stApp .ll-dataset-details-v17 > summary:focus-visible {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:18px !important;
+  width:100% !important;
+  min-height:68px !important;
+  margin:0 !important;
+  padding:18px 24px !important;
+  box-sizing:border-box !important;
+  list-style:none !important;
+  cursor:pointer !important;
+  color:#23495b !important;
+  -webkit-text-fill-color:#23495b !important;
+  background:rgba(248,252,252,.74) !important;
+  border:0 !important;
+  outline:none !important;
+  box-shadow:none !important;
+  transition:background-color 260ms cubic-bezier(.22,1,.36,1), color 260ms ease !important;
+}
+.stApp .ll-dataset-details-v17 > summary::-webkit-details-marker { display:none !important; }
+.stApp .ll-dataset-details-v17 > summary::marker { content:"" !important; }
+.stApp .ll-dataset-summary-title-v17 {
+  display:block !important;
+  color:#23495b !important;
+  -webkit-text-fill-color:#23495b !important;
+  font-size:15px !important;
+  font-weight:740 !important;
+  line-height:1.45 !important;
+  letter-spacing:.005em !important;
+}
+.stApp .ll-dataset-chevron-v17 {
+  flex:0 0 10px !important;
+  width:10px !important;
+  height:10px !important;
+  border-right:2px solid #4e7a89 !important;
+  border-bottom:2px solid #4e7a89 !important;
+  transform:rotate(45deg) translateY(-2px) !important;
+  transition:transform 320ms cubic-bezier(.22,1,.36,1) !important;
+}
+.stApp .ll-dataset-details-v17[open] .ll-dataset-chevron-v17 {
+  transform:rotate(225deg) translateY(-1px) !important;
+}
+.stApp .ll-dataset-details-v17 > summary:hover,
+.stApp .ll-dataset-details-v17[open] > summary:hover {
+  background:rgba(235,247,247,.88) !important;
+}
+.stApp .ll-dataset-details-v17 > summary:focus-visible {
+  box-shadow:inset 0 0 0 2px rgba(54,142,153,.42) !important;
+}
+.stApp .ll-dataset-details-body-v17 {
+  padding:18px 24px 22px !important;
+  color:#38586a !important;
+  background:rgba(255,255,255,.42) !important;
+  border-top:1px solid rgba(105,148,164,.16) !important;
+  font-size:14px !important;
+  line-height:1.75 !important;
+  animation:ll-dataset-body-in-v17 380ms cubic-bezier(.22,1,.36,1) both;
+}
+.stApp .ll-dataset-details-body-v17 p { margin:0 0 12px !important; color:#38586a !important; }
+.stApp .ll-dataset-details-body-v17 p:last-child { margin-bottom:0 !important; }
+.stApp .ll-dataset-doi-v17 { color:#226f78 !important; font-weight:700 !important; }
+@keyframes ll-dataset-body-in-v17 {
+  from { opacity:0; transform:translateY(8px); filter:blur(1.2px); }
+  to { opacity:1; transform:translateY(0); filter:blur(0); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .stApp .ll-dataset-chevron-v17,
+  .stApp .ll-dataset-details-body-v17 { transition:none !important; animation:none !important; }
+}
+
+
+/* ======================================================================
+   v18 — Restore the original native Selectbox-in-controls-column layout.
+   The selector is rendered directly inside the second st.columns column.
+   Do not create a detached Markdown label or a nested keyed wrapper.
+   ====================================================================== */
+.stApp .st-key-workspace > [data-testid="stVerticalBlock"] > [data-testid="stHorizontalBlock"] {
+  display:grid !important;
+  grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr) !important;
+  grid-template-rows:auto !important;
+  align-items:center !important;
+  justify-content:stretch !important;
+  gap:clamp(26px,3.4vw,52px) !important;
+  width:100% !important;
+}
+.stApp .st-key-workspace > [data-testid="stVerticalBlock"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(1) {
+  grid-column:1 !important;
+  grid-row:1 !important;
+  width:auto !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+  position:static !important;
+  inset:auto !important;
+  transform:none !important;
+  float:none !important;
+}
+.stApp .st-key-workspace > [data-testid="stVerticalBlock"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) {
+  grid-column:2 !important;
+  grid-row:1 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  width:auto !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  margin:0 !important;
+  padding:clamp(24px,2.5vw,38px) !important;
+  box-sizing:border-box !important;
+  position:static !important;
+  inset:auto !important;
+  transform:none !important;
+  float:none !important;
+  border:1px solid rgba(255,255,255,.72) !important;
+  border-radius:24px !important;
+  background:rgba(255,255,255,.36) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.78),0 14px 34px -26px rgba(34,77,94,.25) !important;
+  -webkit-backdrop-filter:blur(22px) saturate(175%) !important;
+  backdrop-filter:blur(22px) saturate(175%) !important;
+}
+/* Ensure every direct child in the controls column follows normal document flow. */
+.stApp .st-key-workspace > [data-testid="stVerticalBlock"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) > [data-testid="stVerticalBlock"] > * {
+  position:static !important;
+  inset:auto !important;
+  float:none !important;
+  transform:none !important;
+  width:100% !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
+}
+/* Restore Streamlit's native visible Selectbox label. It is structurally part
+   of the keyed widget and therefore remains above the control in its column. */
+.stApp .st-key-workspace .st-key-demo_case {
+  display:block !important;
+  position:static !important;
+  inset:auto !important;
+  transform:none !important;
+  float:none !important;
+  clear:both !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+  order:initial !important;
+  align-self:stretch !important;
+}
+.stApp .st-key-workspace .st-key-demo_case [data-testid="stWidgetLabel"] {
+  display:flex !important;
+  position:static !important;
+  inset:auto !important;
+  transform:none !important;
+  float:none !important;
+  width:100% !important;
+  min-height:25px !important;
+  margin:0 0 10px !important;
+  padding:0 0 0 14px !important;
+  color:#405e70 !important;
+  text-align:left !important;
+  box-sizing:border-box !important;
+  font-size:14px !important;
+  font-weight:650 !important;
+  line-height:1.45 !important;
+}
+.stApp .st-key-workspace .st-key-demo_case [data-testid="stWidgetLabel"] p {
+  margin:0 !important;
+  padding:0 !important;
+  color:inherit !important;
+}
+.stApp .st-key-workspace .st-key-demo_case [data-testid="stSelectbox"] {
+  display:block !important;
+  position:static !important;
+  inset:auto !important;
+  transform:none !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+}
+.stApp .st-key-workspace .st-key-demo_case [role="group"] {
+  display:flex !important;
+  align-items:stretch !important;
+  width:100% !important;
+  min-height:54px !important;
+  height:54px !important;
+  overflow:hidden !important;
+  border:1px solid rgba(94,132,148,.34) !important;
+  border-radius:16px !important;
+  background:rgba(255,255,255,.88) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.96),0 7px 18px rgba(36,79,96,.065) !important;
+  -webkit-backdrop-filter:blur(22px) saturate(180%) !important;
+  backdrop-filter:blur(22px) saturate(180%) !important;
+}
+.stApp .st-key-workspace .st-key-demo_case input {
+  min-width:0 !important;
+  padding:0 17px !important;
+  color:#17384b !important;
+  -webkit-text-fill-color:#17384b !important;
+  background:transparent !important;
+  font-size:14px !important;
+}
+.stApp .st-key-workspace .st-key-demo_case button[aria-label="Open"] {
+  flex:0 0 48px !important;
+  width:48px !important;
+  min-width:48px !important;
+  height:52px !important;
+  color:#285b6b !important;
+  background:rgba(226,244,243,.84) !important;
+  border-left:1px solid rgba(93,133,148,.16) !important;
+}
+@media (max-width:1000px) {
+  .stApp .st-key-workspace > [data-testid="stVerticalBlock"] > [data-testid="stHorizontalBlock"] {
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:auto auto !important;
+    gap:22px !important;
+  }
+  .stApp .st-key-workspace > [data-testid="stVerticalBlock"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(1) {
+    grid-column:1 !important; grid-row:1 !important;
+  }
+  .stApp .st-key-workspace > [data-testid="stVerticalBlock"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) {
+    grid-column:1 !important; grid-row:2 !important;
+    padding:20px !important;
+  }
+}
+
+
+/* ======================================================================
+   LesionLink v19 — deterministic keyed case controls + sliding nav glass.
+   The new widget key intentionally bypasses all legacy demo_case selectors.
+   ====================================================================== */
+.stApp .st-key-workspace > [data-testid="stVerticalBlock"] > [data-testid="stHorizontalBlock"] {
+  display:grid !important;
+  grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr) !important;
+  grid-auto-flow:row !important;
+  align-items:stretch !important;
+  justify-content:stretch !important;
+  gap:clamp(28px,3.6vw,54px) !important;
+  width:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+.stApp .st-key-workspace > [data-testid="stVerticalBlock"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(1) {
+  grid-column:1 !important; grid-row:1 !important;
+  display:flex !important; flex-direction:column !important; justify-content:center !important;
+  min-width:0 !important; width:auto !important; max-width:100% !important;
+  margin:0 !important; padding:0 !important; position:relative !important;
+  inset:auto !important; transform:none !important;
+}
+.stApp .st-key-workspace > [data-testid="stVerticalBlock"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) {
+  grid-column:2 !important; grid-row:1 !important;
+  display:flex !important; flex-direction:column !important; justify-content:center !important;
+  min-width:0 !important; width:auto !important; max-width:100% !important;
+  margin:0 !important; padding:0 !important; position:relative !important;
+  inset:auto !important; transform:none !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-v19 {
+  display:flex !important; flex-direction:column !important; align-items:stretch !important;
+  justify-content:center !important; position:relative !important; inset:auto !important;
+  float:none !important; transform:none !important; clear:both !important;
+  width:100% !important; min-width:0 !important; max-width:100% !important;
+  margin:0 !important; padding:clamp(22px,2.25vw,34px) !important;
+  box-sizing:border-box !important; text-align:left !important;
+  border:1px solid rgba(255,255,255,.76) !important; border-radius:24px !important;
+  background:rgba(255,255,255,.42) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.88),0 16px 38px -27px rgba(33,78,96,.28) !important;
+  -webkit-backdrop-filter:blur(24px) saturate(180%) !important;
+  backdrop-filter:blur(24px) saturate(180%) !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-v19 > [data-testid="stVerticalBlock"] {
+  display:flex !important; flex-direction:column !important; align-items:stretch !important;
+  width:100% !important; min-width:0 !important; max-width:100% !important;
+  gap:12px !important; position:static !important; inset:auto !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-v19 .st-key-ll_case_selector_v19 {
+  display:block !important; position:static !important; inset:auto !important;
+  float:none !important; transform:none !important; clear:both !important;
+  order:initial !important; align-self:stretch !important;
+  width:100% !important; min-width:0 !important; max-width:100% !important;
+  margin:2px 0 0 !important; padding:0 !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-v19 .st-key-ll_case_selector_v19 [data-testid="stWidgetLabel"] {
+  display:flex !important; position:static !important; inset:auto !important;
+  transform:none !important; float:none !important; clear:both !important;
+  align-items:center !important; justify-content:flex-start !important;
+  width:100% !important; min-height:24px !important;
+  margin:0 0 10px !important; padding:0 0 0 17px !important;
+  box-sizing:border-box !important; text-align:left !important;
+  color:#405e70 !important; font-size:14px !important; font-weight:680 !important;
+  line-height:1.45 !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-v19 .st-key-ll_case_selector_v19 [data-testid="stWidgetLabel"] p {
+  width:auto !important; margin:0 !important; padding:0 !important;
+  color:inherit !important; text-align:left !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-v19 .st-key-ll_case_selector_v19 [data-testid="stSelectbox"] {
+  display:block !important; position:static !important; inset:auto !important;
+  width:100% !important; min-width:0 !important; max-width:100% !important;
+  margin:0 !important; padding:0 !important; transform:none !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-v19 .st-key-ll_case_selector_v19 [role="group"] {
+  display:flex !important; align-items:stretch !important; position:relative !important;
+  width:100% !important; min-width:0 !important; max-width:100% !important;
+  min-height:52px !important; height:52px !important; box-sizing:border-box !important;
+  overflow:hidden !important; border:1px solid rgba(94,132,148,.34) !important;
+  border-radius:15px !important; background:rgba(255,255,255,.90) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.98),0 6px 17px rgba(36,79,96,.07) !important;
+  -webkit-backdrop-filter:blur(22px) saturate(180%) !important;
+  backdrop-filter:blur(22px) saturate(180%) !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-v19 .st-key-ll_case_selector_v19 input {
+  min-width:0 !important; width:100% !important; padding:0 16px !important;
+  color:#17384b !important; -webkit-text-fill-color:#17384b !important;
+  background:transparent !important; font-size:14px !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-v19 .st-key-ll_case_selector_v19 button[aria-label="Open"] {
+  flex:0 0 48px !important; width:48px !important; min-width:48px !important;
+  height:50px !important; color:#285b6b !important;
+  background:rgba(226,244,243,.88) !important;
+  border-left:1px solid rgba(93,133,148,.17) !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-v19 .st-key-ll_case_selector_v19 button[aria-label="Open"] svg {
+  color:#285b6b !important; fill:#285b6b !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-v19 .control-description { margin:8px 0 0 !important; }
+.stApp .st-key-workspace .st-key-case-controls-v19 [class*="st-key-find_similar_images"] { margin-top:8px !important; }
+
+/* Real sliding glass capsule. JavaScript measures each rendered button and
+   animates this one element between the active positions. */
+.stApp .st-key-active_section [data-testid="stSegmentedControl"],
+.stApp .st-key-active_section [role="radiogroup"] {
+  position:relative !important; isolation:isolate !important; overflow:visible !important;
+}
+.stApp .st-key-active_section [data-testid="stSegmentedControl"] button,
+.stApp .st-key-active_section [role="radiogroup"] button {
+  position:relative !important; z-index:2 !important;
+  background:transparent !important; box-shadow:none !important;
+  border-color:transparent !important;
+  transition:color 260ms ease, transform 360ms cubic-bezier(.22,1,.36,1) !important;
+}
+.stApp .st-key-active_section [data-testid="stSegmentedControl"] button[aria-pressed="true"],
+.stApp .st-key-active_section [role="radiogroup"] button[aria-pressed="true"],
+.stApp .st-key-active_section [data-testid="stBaseButton-segmented_controlActive"] {
+  color:#0b5964 !important; background:transparent !important;
+  border-color:transparent !important; box-shadow:none !important;
+}
+.ll-nav-sliding-glass-v19 {
+  position:absolute !important; display:block !important; z-index:1 !important;
+  box-sizing:border-box !important; pointer-events:none !important;
+  border:1px solid rgba(255,255,255,.96) !important; border-radius:12px !important;
+  background:linear-gradient(155deg,rgba(255,255,255,.98),rgba(235,248,248,.84)) !important;
+  box-shadow:0 3px 12px rgba(30,83,101,.14),inset 0 1px rgba(255,255,255,.98),0 0 0 1px rgba(111,168,178,.08) !important;
+  will-change:left,width,top,height,transform !important; overflow:hidden !important;
+}
+.ll-nav-indicator-sheen-v19 {
+  position:absolute !important; top:-20% !important; bottom:-20% !important; left:0 !important;
+  width:34% !important; display:block !important; pointer-events:none !important;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.92),transparent) !important;
+  filter:blur(.4px) !important;
+}
+.stApp .st-key-active_section button.ll-nav-current-v19 { color:#0b5964 !important; }
+
+@media (max-width:1000px) {
+  .stApp .st-key-workspace > [data-testid="stVerticalBlock"] > [data-testid="stHorizontalBlock"] {
+    grid-template-columns:minmax(0,1fr) !important; grid-template-rows:auto auto !important;
+    gap:22px !important;
+  }
+  .stApp .st-key-workspace > [data-testid="stVerticalBlock"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(1) { grid-column:1 !important; grid-row:1 !important; }
+  .stApp .st-key-workspace > [data-testid="stVerticalBlock"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) { grid-column:1 !important; grid-row:2 !important; }
+}
+
+
+/* ======================================================================
+   LesionLink v20 — deterministic native case placement, smoother sliding
+   navigation pill, and remove the broken Streamlit fullscreen image viewer.
+   ====================================================================== */
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"] {
+  display:grid !important;
+  grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr) !important;
+  grid-template-rows:auto !important;
+  grid-auto-flow:row !important;
+  align-items:stretch !important;
+  justify-content:stretch !important;
+  column-gap:clamp(28px,3.4vw,52px) !important;
+  row-gap:22px !important;
+  width:100% !important;
+  margin:0 !important;
+}
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  align-self:stretch !important;
+  position:relative !important;
+  inset:auto !important;
+  float:none !important;
+  transform:none !important;
+  min-width:0 !important;
+  width:auto !important;
+  max-width:100% !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+}
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(1) {
+  grid-column:1 !important;
+  grid-row:1 !important;
+  padding:0 !important;
+}
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) {
+  grid-column:2 !important;
+  grid-row:1 !important;
+  padding:clamp(24px,2.5vw,38px) !important;
+  border:1px solid rgba(255,255,255,.68) !important;
+  border-radius:24px !important;
+  background:rgba(255,255,255,.38) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.88),0 15px 36px -26px rgba(35,78,95,.25) !important;
+  -webkit-backdrop-filter:blur(24px) saturate(180%) !important;
+  backdrop-filter:blur(24px) saturate(180%) !important;
+}
+/* The visible label and its selectbox are rendered consecutively in column 2.
+   This label is not a Streamlit widget label and cannot be repositioned by the
+   selectbox's internal layout. */
+.stApp .ll-case-label-v20 {
+  display:block !important;
+  position:static !important;
+  float:none !important;
+  clear:both !important;
+  order:initial !important;
+  align-self:stretch !important;
+  width:100% !important;
+  min-height:22px !important;
+  margin:16px 0 9px !important;
+  padding:0 0 0 16px !important;
+  box-sizing:border-box !important;
+  color:#405e70 !important;
+  font-size:14px !important;
+  font-weight:680 !important;
+  line-height:1.45 !important;
+  text-align:left !important;
+}
+.stApp .st-key-workspace .st-key-ll_case_selector_v20 {
+  display:block !important;
+  position:static !important;
+  inset:auto !important;
+  float:none !important;
+  clear:both !important;
+  transform:none !important;
+  order:initial !important;
+  align-self:stretch !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+.stApp .st-key-workspace .st-key-ll_case_selector_v20 [data-testid="stSelectbox"] {
+  display:block !important;
+  position:static !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+.stApp .st-key-workspace .st-key-ll_case_selector_v20 [data-testid="stSelectbox"] [role="group"] {
+  display:flex !important;
+  position:relative !important;
+  width:100% !important;
+  min-width:0 !important;
+  min-height:54px !important;
+  height:54px !important;
+  align-items:stretch !important;
+  box-sizing:border-box !important;
+  border:1px solid rgba(94,132,148,.32) !important;
+  border-radius:15px !important;
+  overflow:hidden !important;
+  background:rgba(255,255,255,.94) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.98),0 7px 18px rgba(36,79,96,.07) !important;
+}
+.stApp .st-key-workspace .st-key-ll_case_selector_v20 input {
+  min-width:0 !important;
+  padding:0 17px !important;
+  color:#17384b !important;
+  -webkit-text-fill-color:#17384b !important;
+  background:transparent !important;
+  font-size:14px !important;
+}
+.stApp .st-key-workspace .st-key-ll_case_selector_v20 button[aria-label="Open"] {
+  flex:0 0 48px !important;
+  width:48px !important;
+  min-width:48px !important;
+  height:52px !important;
+  color:#285b6b !important;
+  background:rgba(226,244,243,.9) !important;
+  border-left:1px solid rgba(93,133,148,.16) !important;
+}
+.stApp .st-key-workspace .st-key-ll_case_selector_v20 button[aria-label="Open"] svg {
+  color:#285b6b !important;
+  fill:#285b6b !important;
+}
+
+/* New transform-based navigation capsule. The JS measures the actual buttons,
+   then performs a FLIP transform so the capsule glides rather than jumping. */
+.stApp .st-key-active_section [data-testid="stSegmentedControl"],
+.stApp .st-key-active_section [role="radiogroup"] {
+  position:relative !important;
+  isolation:isolate !important;
+  overflow:visible !important;
+}
+.stApp .st-key-active_section [data-testid="stSegmentedControl"] button,
+.stApp .st-key-active_section [role="radiogroup"] button {
+  position:relative !important;
+  z-index:2 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  border-color:transparent !important;
+  transition:color 420ms cubic-bezier(.16,1,.3,1), transform 520ms cubic-bezier(.16,1,.3,1) !important;
+}
+.stApp .st-key-active_section button.ll-nav-current-v20 { color:#0b5964 !important; }
+.ll-nav-sliding-glass-v20 {
+  position:absolute !important;
+  display:block !important;
+  z-index:1 !important;
+  box-sizing:border-box !important;
+  pointer-events:none !important;
+  transform-origin:0 0 !important;
+  border:1px solid rgba(255,255,255,.96) !important;
+  border-radius:13px !important;
+  background:linear-gradient(155deg,rgba(255,255,255,.98),rgba(235,248,248,.86)) !important;
+  box-shadow:0 4px 15px rgba(30,83,101,.13),inset 0 1px rgba(255,255,255,.98),0 0 0 1px rgba(111,168,178,.08) !important;
+  will-change:transform,opacity !important;
+  overflow:hidden !important;
+}
+.ll-nav-indicator-sheen-v20 {
+  position:absolute !important;
+  top:-20% !important;
+  bottom:-20% !important;
+  left:0 !important;
+  width:36% !important;
+  display:block !important;
+  pointer-events:none !important;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.92),transparent) !important;
+  filter:blur(.35px) !important;
+}
+
+/* Streamlit's image fullscreen lightbox has a black surround on this setup.
+   Remove only its expand controls; keep the medical images themselves intact. */
+.stApp [data-testid="stImage"] button[aria-label="Fullscreen"],
+.stApp [data-testid="stImage"] button[title="View fullscreen"],
+.stApp [data-testid="stFullScreenFrame"] button[aria-label="Fullscreen"] {
+  display:none !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+}
+
+@media (max-width:1000px) {
+  .stApp .st-key-workspace [data-testid="stHorizontalBlock"] {
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:auto auto !important;
+    row-gap:22px !important;
+  }
+  .stApp .st-key-workspace [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(1) {
+    grid-column:1 !important; grid-row:1 !important;
+  }
+  .stApp .st-key-workspace [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) {
+    grid-column:1 !important; grid-row:2 !important;
+    padding:22px !important;
+  }
+}
+
+
+/* ======================================================================
+   LesionLink v21 — stable case-control placement and smoother nav glide.
+   This final block intentionally supersedes legacy selector rules from v4-v20.
+   ====================================================================== */
+.stApp .st-key-workspace .st-key-workspace-layout-v21 {
+  display:block !important;
+  position:relative !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+  transform:none !important;
+  float:none !important;
+}
+.stApp .st-key-workspace .st-key-workspace-layout-v21 [data-testid="stHorizontalBlock"] {
+  display:grid !important;
+  grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr) !important;
+  grid-template-rows:auto !important;
+  grid-auto-flow:row !important;
+  align-items:stretch !important;
+  justify-content:stretch !important;
+  gap:clamp(28px,3.4vw,52px) !important;
+  width:100% !important;
+  margin:0 !important;
+}
+.stApp .st-key-workspace .st-key-workspace-layout-v21 [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  justify-content:center !important;
+  position:relative !important;
+  inset:auto !important;
+  float:none !important;
+  transform:none !important;
+  min-width:0 !important;
+  width:auto !important;
+  max-width:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+  box-sizing:border-box !important;
+}
+.stApp .st-key-workspace .st-key-workspace-layout-v21 [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(1) {
+  grid-column:1 !important;
+  grid-row:1 !important;
+}
+.stApp .st-key-workspace .st-key-workspace-layout-v21 [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) {
+  grid-column:2 !important;
+  grid-row:1 !important;
+  padding:clamp(24px,2.5vw,38px) !important;
+  border:1px solid rgba(255,255,255,.68) !important;
+  border-radius:24px !important;
+  background:rgba(255,255,255,.38) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.88),0 15px 36px -26px rgba(35,78,95,.25) !important;
+  -webkit-backdrop-filter:blur(24px) saturate(180%) !important;
+  backdrop-filter:blur(24px) saturate(180%) !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-panel-v21 {
+  display:block !important;
+  position:static !important;
+  inset:auto !important;
+  float:none !important;
+  transform:none !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+  box-sizing:border-box !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-panel-v21 > [data-testid="stVerticalBlock"] {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  gap:.5rem !important;
+}
+/* The native selectbox label is the only Validation demo case label. */
+.stApp .st-key-workspace .st-key-case-controls-panel-v21 .st-key-case_selector_v21 {
+  display:block !important;
+  position:static !important;
+  inset:auto !important;
+  float:none !important;
+  clear:both !important;
+  transform:none !important;
+  order:initial !important;
+  align-self:stretch !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  margin:14px 0 0 !important;
+  padding:0 !important;
+  box-sizing:border-box !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-panel-v21 .st-key-case_selector_v21 [data-testid="stWidgetLabel"] {
+  display:flex !important;
+  position:static !important;
+  inset:auto !important;
+  float:none !important;
+  clear:both !important;
+  transform:none !important;
+  align-items:center !important;
+  width:100% !important;
+  min-height:23px !important;
+  margin:0 0 10px !important;
+  padding:0 0 0 18px !important;
+  box-sizing:border-box !important;
+  color:#405e70 !important;
+  background:transparent !important;
+  text-align:left !important;
+  line-height:1.45 !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-panel-v21 .st-key-case_selector_v21 [data-testid="stWidgetLabel"] p {
+  display:block !important;
+  width:auto !important;
+  margin:0 !important;
+  padding:0 !important;
+  color:#405e70 !important;
+  font-size:14px !important;
+  font-weight:700 !important;
+  line-height:1.45 !important;
+  text-align:left !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-panel-v21 .st-key-case_selector_v21 [data-testid="stSelectbox"],
+.stApp .st-key-workspace .st-key-case-controls-panel-v21 .st-key-case_selector_v21 [data-testid="stSelectbox"] [role="group"] {
+  display:block !important;
+  position:static !important;
+  inset:auto !important;
+  transform:none !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+  box-sizing:border-box !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-panel-v21 .st-key-case_selector_v21 [data-testid="stSelectbox"] [role="group"] {
+  display:flex !important;
+  align-items:stretch !important;
+  min-height:54px !important;
+  height:54px !important;
+  overflow:hidden !important;
+  border:1px solid rgba(94,132,148,.34) !important;
+  border-radius:15px !important;
+  background:rgba(255,255,255,.94) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.98),0 7px 18px rgba(36,79,96,.07) !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-panel-v21 .st-key-case_selector_v21 input {
+  min-width:0 !important;
+  padding:0 17px !important;
+  color:#17384b !important;
+  -webkit-text-fill-color:#17384b !important;
+  background:transparent !important;
+  font-size:14px !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-panel-v21 .st-key-case_selector_v21 button[aria-label="Open"] {
+  display:flex !important;
+  flex:0 0 48px !important;
+  width:48px !important;
+  min-width:48px !important;
+  height:52px !important;
+  color:#285b6b !important;
+  background:rgba(226,244,243,.9) !important;
+  border-left:1px solid rgba(93,133,148,.16) !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-panel-v21 .st-key-case_selector_v21 button[aria-label="Open"] svg {
+  color:#285b6b !important;
+  fill:#285b6b !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-panel-v21 .control-description { margin:16px 0 0 !important; }
+.stApp .st-key-workspace .st-key-case-controls-panel-v21 [class*="st-key-find_similar_images"] { margin-top:12px !important; }
+
+/* Remove the broken image lightbox affordance completely. The actual image remains unchanged. */
+.stApp [data-testid="stImage"] button,
+.stApp [data-testid="stImage"] [role="button"],
+.stApp [data-testid="stImage"] [data-testid*="FullScreen"],
+.stApp [data-testid="stImage"] [aria-label*="fullscreen" i],
+.stApp [data-testid="stImage"] [title*="fullscreen" i] {
+  display:none !important;
+  visibility:hidden !important;
+  opacity:0 !important;
+  pointer-events:none !important;
+}
+.stApp [data-testid="stImage"] img { cursor:default !important; }
+
+/* Navigation button text follows the active sliding glass capsule smoothly. */
+.stApp .st-key-active_section [data-testid="stSegmentedControl"],
+.stApp .st-key-active_section [role="radiogroup"] {
+  position:relative !important;
+  isolation:isolate !important;
+  overflow:visible !important;
+}
+.stApp .st-key-active_section [data-testid="stSegmentedControl"] button,
+.stApp .st-key-active_section [role="radiogroup"] button {
+  position:relative !important;
+  z-index:2 !important;
+  background:transparent !important;
+  border-color:transparent !important;
+  box-shadow:none !important;
+  transition:color 620ms cubic-bezier(.22,1,.36,1), transform 720ms cubic-bezier(.22,1,.36,1) !important;
+}
+.stApp .st-key-active_section button.ll-nav-current-v21 { color:#0b5964 !important; }
+.ll-nav-sliding-glass-v21 {
+  position:absolute !important;
+  display:block !important;
+  z-index:1 !important;
+  box-sizing:border-box !important;
+  pointer-events:none !important;
+  transform-origin:0 0 !important;
+  border:1px solid rgba(255,255,255,.97) !important;
+  border-radius:14px !important;
+  background:linear-gradient(155deg,rgba(255,255,255,.99),rgba(235,248,248,.86)) !important;
+  box-shadow:0 5px 18px rgba(30,83,101,.12),inset 0 1px rgba(255,255,255,.99),0 0 0 1px rgba(111,168,178,.07) !important;
+  will-change:transform,opacity !important;
+  overflow:hidden !important;
+}
+.ll-nav-indicator-sheen-v21 {
+  position:absolute !important;
+  top:-20% !important;
+  bottom:-20% !important;
+  left:0 !important;
+  width:36% !important;
+  display:block !important;
+  pointer-events:none !important;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.9),transparent) !important;
+  filter:blur(.4px) !important;
+}
+@media(max-width:1000px) {
+  .stApp .st-key-workspace .st-key-workspace-layout-v21 [data-testid="stHorizontalBlock"] {
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:auto auto !important;
+    row-gap:22px !important;
+  }
+  .stApp .st-key-workspace .st-key-workspace-layout-v21 [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(1) {
+    grid-column:1 !important; grid-row:1 !important;
+  }
+  .stApp .st-key-workspace .st-key-workspace-layout-v21 [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) {
+    grid-column:1 !important; grid-row:2 !important; padding:22px !important;
+  }
+}
+
+
+/* ======================================================================
+   LesionLink v22 FINAL HOME FIX
+   Flat st.columns structure; native selectbox label; no detached labels.
+   This block supersedes legacy case-layout overrides from earlier patches.
+   ====================================================================== */
+.stApp .st-key-workspace {
+  width:100% !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
+  padding:clamp(22px,2.4vw,34px) !important;
+  border-radius:26px !important;
+  overflow:visible !important;
+  margin-top:12px !important;
+}
+.stApp .st-key-workspace > [data-testid="stVerticalBlock"] > [data-testid="stHorizontalBlock"],
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"] {
+  display:grid !important;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr) !important;
+  grid-template-rows:auto !important;
+  grid-auto-flow:row !important;
+  align-items:center !important;
+  justify-content:stretch !important;
+  gap:clamp(24px,3.2vw,48px) !important;
+  width:100% !important;
+  max-width:100% !important;
+  margin:0 !important;
+}
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  justify-content:center !important;
+  position:static !important;
+  inset:auto !important;
+  float:none !important;
+  transform:none !important;
+  width:auto !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+}
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(1) {
+  grid-column:1 !important;
+  grid-row:1 !important;
+  padding:0 !important;
+  border:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) {
+  grid-column:2 !important;
+  grid-row:1 !important;
+  padding:clamp(24px,2.5vw,38px) !important;
+  border:1px solid rgba(255,255,255,.74) !important;
+  border-radius:24px !important;
+  background:rgba(255,255,255,.42) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.92),0 15px 36px -26px rgba(35,78,95,.25) !important;
+  -webkit-backdrop-filter:blur(24px) saturate(180%) !important;
+  backdrop-filter:blur(24px) saturate(180%) !important;
+}
+/* The selectbox is emitted directly inside column 2. Its native label must
+   stay in normal flow immediately above the input, never absolute/floated. */
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) [data-testid="stWidgetLabel"] {
+  display:block !important;
+  position:static !important;
+  inset:auto !important;
+  float:none !important;
+  clear:both !important;
+  transform:none !important;
+  order:initial !important;
+  width:100% !important;
+  min-height:22px !important;
+  margin:16px 0 9px !important;
+  padding:0 0 0 16px !important;
+  box-sizing:border-box !important;
+  background:transparent !important;
+  text-align:left !important;
+  z-index:auto !important;
+}
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) [data-testid="stWidgetLabel"] p {
+  display:block !important;
+  position:static !important;
+  margin:0 !important;
+  padding:0 !important;
+  color:#405e70 !important;
+  font-size:14px !important;
+  font-weight:700 !important;
+  line-height:1.45 !important;
+  text-align:left !important;
+}
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) [data-testid="stSelectbox"] {
+  position:static !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+  transform:none !important;
+}
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) [data-testid="stSelectbox"] [role="group"] {
+  display:flex !important;
+  position:relative !important;
+  align-items:stretch !important;
+  width:100% !important;
+  min-width:0 !important;
+  min-height:54px !important;
+  height:54px !important;
+  overflow:hidden !important;
+  box-sizing:border-box !important;
+  border:1px solid rgba(94,132,148,.34) !important;
+  border-radius:15px !important;
+  background:rgba(255,255,255,.94) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.98),0 7px 18px rgba(36,79,96,.07) !important;
+}
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) [data-testid="stSelectbox"] input {
+  flex:1 1 auto !important;
+  width:100% !important;
+  min-width:0 !important;
+  padding:0 17px !important;
+  color:#17384b !important;
+  -webkit-text-fill-color:#17384b !important;
+  background:transparent !important;
+  font-size:14px !important;
+}
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) [data-testid="stSelectbox"] button[aria-label="Open"] {
+  display:flex !important;
+  flex:0 0 48px !important;
+  width:48px !important;
+  min-width:48px !important;
+  height:52px !important;
+  align-items:center !important;
+  justify-content:center !important;
+  color:#285b6b !important;
+  background:rgba(226,244,243,.9) !important;
+  border-left:1px solid rgba(93,133,148,.16) !important;
+}
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) [data-testid="stSelectbox"] button[aria-label="Open"] svg {
+  color:#285b6b !important;
+  fill:#285b6b !important;
+}
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) .control-description {
+  margin:16px 0 0 !important;
+}
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) [data-testid="stButton"] {
+  width:100% !important;
+  margin-top:12px !important;
+}
+.stApp .st-key-query-pane .image-label {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  width:100% !important;
+  min-height:38px !important;
+  margin:0 0 14px !important;
+  padding:0 12px !important;
+}
+.stApp .st-key-workspace .st-key-query-pane [data-testid="stImage"] {
+  width:100% !important;
+  overflow:hidden !important;
+  border-radius:18px !important;
+}
+.stApp .st-key-workspace .st-key-query-pane [data-testid="stImage"] img {
+  display:block !important;
+  width:100% !important;
+  height:clamp(220px,25vh,320px) !important;
+  object-fit:contain !important;
+  border-radius:18px !important;
+}
+/* Do not let historical case-selector rules reposition this final widget. */
+.stApp .st-key-workspace .st-key-ll_case_picker_final_v22,
+.stApp .st-key-workspace .st-key-ll_case_picker_final_v22 [data-testid="stWidgetLabel"],
+.stApp .st-key-workspace .st-key-ll_case_picker_final_v22 [data-testid="stSelectbox"] {
+  position:static !important;
+  float:none !important;
+  transform:none !important;
+  width:100% !important;
+}
+@media (max-width:1000px) {
+  .stApp .st-key-workspace [data-testid="stHorizontalBlock"] {
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:auto auto !important;
+    row-gap:22px !important;
+  }
+  .stApp .st-key-workspace [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(1) {
+    grid-column:1 !important; grid-row:1 !important;
+  }
+  .stApp .st-key-workspace [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) {
+    grid-column:1 !important; grid-row:2 !important;
+  }
+  .stApp .st-key-workspace .st-key-query-pane [data-testid="stImage"] img {
+    height:clamp(160px,34vh,230px) !important;
+  }
+}
+
+
+/* ======================================================================
+   LesionLink v23 FINAL: deterministic case control placement, clean home
+   return state, and remove Streamlit image expand controls.
+   ====================================================================== */
+.stApp .st-key-workspace {
+  width:100% !important; max-width:100% !important; box-sizing:border-box !important;
+  padding:clamp(22px,2.4vw,34px) !important; border-radius:26px !important;
+  overflow:visible !important; margin-top:12px !important;
+}
+/* Scope only the one two-column row that contains both query-pane and controls. */
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"]:has(.st-key-query-pane):has(.st-key-case-controls-v23) {
+  display:grid !important;
+  grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr) !important;
+  grid-template-rows:auto !important;
+  grid-auto-flow:row !important;
+  align-items:center !important;
+  justify-content:stretch !important;
+  gap:clamp(24px,3.2vw,48px) !important;
+  width:100% !important; max-width:100% !important; margin:0 !important;
+}
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"]:has(.st-key-query-pane):has(.st-key-case-controls-v23) > [data-testid="stColumn"] {
+  display:flex !important; flex-direction:column !important; align-items:stretch !important;
+  justify-content:center !important; position:static !important; inset:auto !important;
+  float:none !important; transform:none !important; width:auto !important;
+  min-width:0 !important; max-width:100% !important; margin:0 !important;
+  box-sizing:border-box !important;
+}
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"]:has(.st-key-query-pane):has(.st-key-case-controls-v23) > [data-testid="stColumn"]:has(.st-key-query-pane) {
+  grid-column:1 !important; grid-row:1 !important; padding:0 !important;
+  border:0 !important; background:transparent !important; box-shadow:none !important;
+}
+.stApp .st-key-workspace [data-testid="stHorizontalBlock"]:has(.st-key-query-pane):has(.st-key-case-controls-v23) > [data-testid="stColumn"]:has(.st-key-case-controls-v23) {
+  grid-column:2 !important; grid-row:1 !important; padding:0 !important;
+}
+.stApp .st-key-workspace .st-key-case-controls-v23 {
+  display:flex !important; flex-direction:column !important; align-items:stretch !important;
+  justify-content:center !important; width:100% !important; min-width:0 !important;
+  max-width:100% !important; box-sizing:border-box !important;
+  padding:clamp(22px,2.4vw,34px) !important;
+  border:1px solid rgba(255,255,255,.76) !important; border-radius:24px !important;
+  background:rgba(255,255,255,.42) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.92),0 15px 36px -26px rgba(35,78,95,.25) !important;
+  -webkit-backdrop-filter:blur(24px) saturate(180%) !important;
+  backdrop-filter:blur(24px) saturate(180%) !important;
+}
+.stApp .st-key-case-controls-v23 > [data-testid="stVerticalBlock"] { gap:12px !important; }
+.stApp .st-key-case-controls-v23 [data-testid="stWidgetLabel"] {
+  display:block !important; position:static !important; inset:auto !important;
+  float:none !important; clear:both !important; transform:none !important;
+  order:initial !important; width:100% !important; min-height:22px !important;
+  margin:12px 0 8px !important; padding:0 0 0 16px !important;
+  box-sizing:border-box !important; background:transparent !important;
+  text-align:left !important; z-index:auto !important;
+  color:#405e70 !important; font-size:14px !important; font-weight:700 !important;
+  line-height:1.45 !important;
+}
+.stApp .st-key-case-controls-v23 [data-testid="stWidgetLabel"] p {
+  display:block !important; position:static !important; margin:0 !important; padding:0 !important;
+  color:#405e70 !important; font-size:14px !important; font-weight:700 !important;
+  line-height:1.45 !important; text-align:left !important;
+}
+.stApp .st-key-case-controls-v23 .st-key-ll_case_selector_final_v23,
+.stApp .st-key-case-controls-v23 .st-key-ll_case_selector_final_v23 [data-testid="stSelectbox"] {
+  display:block !important; position:static !important; float:none !important;
+  transform:none !important; width:100% !important; min-width:0 !important;
+  max-width:100% !important; margin:0 !important; padding:0 !important;
+}
+.stApp .st-key-case-controls-v23 .st-key-ll_case_selector_final_v23 [data-testid="stSelectbox"] [role="group"] {
+  display:flex !important; position:relative !important; align-items:stretch !important;
+  width:100% !important; min-width:0 !important; min-height:54px !important;
+  height:54px !important; overflow:hidden !important; box-sizing:border-box !important;
+  border:1px solid rgba(94,132,148,.34) !important; border-radius:15px !important;
+  background:rgba(255,255,255,.94) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.98),0 7px 18px rgba(36,79,96,.07) !important;
+}
+.stApp .st-key-case-controls-v23 .st-key-ll_case_selector_final_v23 input {
+  flex:1 1 auto !important; width:100% !important; min-width:0 !important;
+  padding:0 17px !important; color:#17384b !important;
+  -webkit-text-fill-color:#17384b !important; background:transparent !important;
+  font-size:14px !important;
+}
+.stApp .st-key-case-controls-v23 .st-key-ll_case_selector_final_v23 button[aria-label="Open"] {
+  display:flex !important; flex:0 0 48px !important; width:48px !important;
+  min-width:48px !important; height:52px !important; align-items:center !important;
+  justify-content:center !important; color:#285b6b !important;
+  background:rgba(226,244,243,.9) !important;
+  border-left:1px solid rgba(93,133,148,.16) !important;
+}
+.stApp .st-key-case-controls-v23 .st-key-ll_case_selector_final_v23 button[aria-label="Open"] svg {
+  color:#285b6b !important; fill:#285b6b !important;
+}
+.stApp .st-key-case-controls-v23 .control-description { margin:14px 0 0 !important; }
+.stApp .st-key-case-controls-v23 [data-testid="stButton"] { width:100% !important; margin-top:8px !important; }
+.stApp .st-key-workspace .st-key-query-pane .image-label {
+  display:flex !important; align-items:center !important; justify-content:space-between !important;
+  width:100% !important; min-height:38px !important; margin:0 0 14px !important;
+  padding:0 12px !important;
+}
+.stApp .st-key-workspace .st-key-query-pane [data-testid="stImage"] {
+  width:100% !important; overflow:hidden !important; border-radius:18px !important;
+}
+.stApp .st-key-workspace .st-key-query-pane [data-testid="stImage"] img {
+  display:block !important; width:100% !important; height:clamp(220px,25vh,320px) !important;
+  object-fit:contain !important; border-radius:18px !important; cursor:default !important;
+  transform:none !important; filter:none !important;
+}
+/* Remove the broken image expansion affordance completely, including lazy
+   hover tools mounted outside the image frame by Streamlit. */
+.stApp [data-testid="stImage"] button,
+.stApp [data-testid="stImage"] [role="button"],
+.stApp [data-testid="stImage"] [data-testid*="Toolbar"],
+.stApp [data-testid*="FullScreen"] button,
+.stApp button[aria-label*="fullscreen" i],
+.stApp button[title*="fullscreen" i],
+.ll-image-expand-disabled-v23 {
+  display:none !important; visibility:hidden !important; opacity:0 !important;
+  pointer-events:none !important; width:0 !important; height:0 !important;
+}
+.stApp [data-testid="stImage"] img,
+.stApp [data-testid="stImage"] img:hover { cursor:default !important; transform:none !important; filter:none !important; }
+@media(max-width:1000px) {
+  .stApp .st-key-workspace [data-testid="stHorizontalBlock"]:has(.st-key-query-pane):has(.st-key-case-controls-v23) {
+    grid-template-columns:minmax(0,1fr) !important; grid-template-rows:auto auto !important;
+    row-gap:22px !important;
+  }
+  .stApp .st-key-workspace [data-testid="stHorizontalBlock"]:has(.st-key-query-pane):has(.st-key-case-controls-v23) > [data-testid="stColumn"]:has(.st-key-query-pane) { grid-column:1 !important; grid-row:1 !important; }
+  .stApp .st-key-workspace [data-testid="stHorizontalBlock"]:has(.st-key-query-pane):has(.st-key-case-controls-v23) > [data-testid="stColumn"]:has(.st-key-case-controls-v23) { grid-column:1 !important; grid-row:2 !important; }
+  .stApp .st-key-workspace .st-key-case-controls-v23 { padding:20px !important; }
+}
+
+/* Ground-truth relevance is shown only on the revealed, actual matching card. */
+.stApp .truth-badge {
+  display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;
+  color:#075e61;background:rgba(212,244,237,.92);border:1px solid rgba(61,153,145,.55);
+  box-shadow:inset 0 1px rgba(255,255,255,.9),0 4px 12px rgba(22,105,102,.12);
+  font-size:10px;letter-spacing:.045em
+}
+.stApp [class*="st-key-gallery-"] [class*="st-key-rank"]:has(.truth-badge) {
+  border-color:rgba(37,143,132,.8)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.95),0 12px 34px -20px rgba(13,115,105,.58)!important;
+}
