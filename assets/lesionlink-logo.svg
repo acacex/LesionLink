@@ -1,0 +1,11 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 210" role="img" aria-labelledby="title desc">
+  <title id="title">LesionLink</title>
+  <desc id="desc">LesionLink wordmark with the existing interlocking-link symbol and a longitudinal dermoscopic image retrieval descriptor.</desc>
+  <rect x="0" y="0" width="180" height="180" rx="58" fill="#105d68"/>
+  <g fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="30" y="86" width="82" height="54" rx="27" transform="rotate(-45 71 113)"/>
+    <rect x="68" y="40" width="82" height="54" rx="27" transform="rotate(-45 109 67)"/>
+  </g>
+  <text x="220" y="105" fill="#163448" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="76" font-weight="720" letter-spacing="-3">LesionLink</text>
+  <text x="224" y="151" fill="#456175" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="25" font-weight="500">Patient-specific longitudinal dermoscopic image retrieval</text>
+</svg>

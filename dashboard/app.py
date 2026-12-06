@@ -7,6 +7,7 @@ from uuid import uuid4
 
 import streamlit as st
 import retrieval_service as service
+import public_runtime
 
 
 HERE = Path(__file__).resolve().parent
@@ -25,7 +26,7 @@ st.markdown(
 st.markdown(
     '<div class="brand"><span class="link-mark" aria-hidden="true"></span> '
     'LesionLink <span class="descriptor">Patient-specific longitudinal dermoscopic image retrieval.</span>'
-    '<small>Research Demo · v29</small></div>',
+    '<small>Public Judge Demo · v29</small></div>',
     unsafe_allow_html=True,
 )
 # Use a rerun-aware segmented control instead of st.tabs. st.tabs changes its
@@ -69,24 +70,17 @@ NAV_GENERATION = int(st.session_state.get("_navigation_generation", 0))
 
 
 @st.cache_resource(show_spinner=False)
-def manifest():
-    configured = os.environ.get("LESIONLINK_RUNTIME_ROOT")
-    root = Path(configured).expanduser().resolve() if configured else HERE.parent.resolve()
-    try:
-        return service.load_manifest(root)
-    except service.runtime_loader.RuntimeErrorSafe:
-        return None
+def manifest(root, fingerprint):
+    return public_runtime.load(root, fingerprint)
 
 
-@st.cache_data(show_spinner=False)
-def demo_case_labels():
-    """Cache the full Validation case-label list; no cases are removed or sampled."""
-    loaded = manifest()
-    return tuple(case.label for case in service.list_demo_cases(loaded)) if loaded else ()
+@st.cache_resource(show_spinner=False)
+def demo_encoder():
+    return public_runtime.encoder()
 
 
 def reset():
-    for key in ("matches", "truth", "_scroll_to_results", "_scan_token", "result_motion_id", "_find_requested"):
+    for key in ("matches", "_scroll_to_results", "_scan_token", "result_motion_id", "_find_requested"):
         st.session_state.pop(key, None)
 
 
@@ -107,18 +101,17 @@ def retrieval():
         unsafe_allow_html=True,
     )
     st.markdown(
-        '<p class="hero-subtitle">Explore how visual AI retrieves potentially corresponding lesion images across visits.</p>',
+        '<p class="hero-subtitle">Explore DINOv2 retrieval on original synthetic textures. The research Validation study is reported separately.</p>',
         unsafe_allow_html=True,
     )
 
-    m = manifest()
-    if m is None:
-        st.error("The approved Validation runtime is unavailable.")
-        return
-    cases = list(demo_case_labels())
-    if not cases:
-        st.info("No Validation cases are available.")
-        return
+    root = os.environ.get("LESIONLINK_RUNTIME_ROOT", "")
+    pin = os.environ.get("LESIONLINK_RUNTIME_DESCRIPTOR_SHA256", "")
+    if st.session_state.get("bundle_pin") != pin:
+        reset()
+        st.session_state.bundle_pin = pin
+    m = manifest(root, pin)
+    cases = list(m.queries)
 
     # Keep selection stable across Streamlit reruns while migrating the last
     # known value from previous patch keys. The widget itself is rendered in
@@ -135,7 +128,6 @@ def retrieval():
         st.session_state[case_key] = legacy_case if legacy_case in cases else cases[0]
     if st.session_state.get(case_key) not in cases:
         st.session_state[case_key] = cases[0]
-    case = st.session_state[case_key]
 
     search_requested = bool(st.session_state.pop("_find_requested", False))
     scan_token = st.session_state.get("_scan_token")
@@ -148,10 +140,40 @@ def retrieval():
             [1.08, 0.92], gap="large", vertical_alignment="center"
         )
 
+        with controls:
+            with st.container(key="case-controls-v23"):
+                st.markdown(
+                    '<div class="workspace-eyebrow">STEP 01 <span>·</span> SELECT A CASE</div>',
+                    unsafe_allow_html=True,
+                )
+                st.subheader("Find a similar texture", anchor=False)
+                case = st.selectbox(
+                    "Public demo query",
+                    cases,
+                    key=case_key,
+                    on_change=reset,
+                    label_visibility="visible",
+                )
+                st.markdown(
+                    '<p class="control-description">Compare the selected texture with nine gallery images and review the five closest visual matches.</p>',
+                    unsafe_allow_html=True,
+                )
+                st.button(
+                    "Find Similar Images",
+                    type="primary",
+                    width="stretch",
+                    on_click=request_find,
+                    key="find_similar_images",
+                )
+                st.markdown(
+                    '<div class="privacy-note"><span class="privacy-dot"></span> Synthetic images · No patient data</div>',
+                    unsafe_allow_html=True,
+                )
+
         with preview:
             with st.container(key="query-pane"):
                 st.markdown(
-                    '<div class="image-label"><b>Query image</b><span>Earlier visit</span></div>',
+                    '<div class="image-label"><b>Query image</b><span>Synthetic texture</span></div>',
                     unsafe_allow_html=True,
                 )
                 stage_key = (
@@ -165,47 +187,16 @@ def retrieval():
                         st.markdown(
                             '<div class="scan-status" role="status" aria-live="polite">'
                             '<span class="scan-status-light"></span>'
-                            '<span><b>Comparing visual features</b><small>Ranking eligible Validation images using verified local features</small></span>'
+                            '<span><b>Comparing visual features</b><small>Encoding your query and comparing the synthetic gallery</small></span>'
                             '<span class="scan-status-tag">SCANNING</span>'
                             '<div class="scan-progress-track" aria-hidden="true"><span></span></div></div>',
                             unsafe_allow_html=True,
                         )
 
-        with controls:
-            with st.container(key="case-controls-v23"):
-                st.markdown(
-                    '<div class="workspace-eyebrow">STEP 01 <span>·</span> SELECT A CASE</div>',
-                    unsafe_allow_html=True,
-                )
-                st.subheader("Find a follow-up image", anchor=False)
-                case = st.selectbox(
-                    "Validation demo case",
-                    cases,
-                    key=case_key,
-                    on_change=reset,
-                    label_visibility="visible",
-                )
-                st.markdown(
-                    '<p class="control-description">Search the next visit for the five closest visual candidates from the same participant&#39;s eligible Validation gallery.</p>',
-                    unsafe_allow_html=True,
-                )
-                st.button(
-                    "Find Similar Images",
-                    type="primary",
-                    width="stretch",
-                    on_click=request_find,
-                    key="find_similar_images",
-                )
-                st.markdown(
-                    '<div class="privacy-note"><span class="privacy-dot"></span> Local Validation demo · No image upload</div>',
-                    unsafe_allow_html=True,
-                )
-
     if search_requested:
         try:
             with st.spinner("Finding and ranking the closest visual candidates…"):
-                result = service.top5(m, case)
-                matches = list(result.matches)
+                matches = service.top5(m, case, demo_encoder())
                 if len(matches) != 5:
                     raise RuntimeError(
                         f"Retrieval returned {len(matches)} candidates; expected exactly 5."
@@ -223,18 +214,13 @@ def retrieval():
             reset()
             st.error(f"Retrieval integrity check failed: {exc}")
             return
-        except Exception as exc:
+        except Exception:
             reset()
             st.error("Retrieval did not complete. No Top-5 ranking was produced.")
-            with st.expander("Technical details"):
-                st.code(f"{type(exc).__name__}: {exc}")
             return
 
     if "matches" not in st.session_state:
         return
-
-    if st.session_state.pop("request_truth", False):
-        st.session_state.truth = service.reveal_ground_truth(m, case)
 
     result_id = st.session_state.get("result_motion_id", "initial")
     with st.container(key=f"results-anchor-{result_id}"):
@@ -244,7 +230,7 @@ def retrieval():
         )
         st.markdown(
             '<div class="results-heading"><div><div class="workspace-eyebrow">STEP 02 · RETRIEVAL RESULTS</div>'
-            '<h2>Top 5 follow-up images</h2></div>'
+            '<h2>Top 5 demo images</h2></div>'
             '<span class="results-count">5 ranked candidates</span></div>',
             unsafe_allow_html=True,
         )
@@ -261,14 +247,11 @@ def retrieval():
         with st.container(key=f"gallery-{result_id}"):
             columns = st.columns(5, gap="medium")
             for column, match in zip(columns, st.session_state.matches):
-                item = service.redact(vars(match))
+                item = vars(match)
                 with column, st.container(border=True, key=f"rank{item['rank']}"):
-                    is_truth_match = "truth" in st.session_state and st.session_state.truth.rank == item["rank"]
                     badges = []
                     if item["rank"] == 1:
                         badges.append('<b class="rank-badge">HIGHEST SIMILARITY</b>')
-                    if is_truth_match:
-                        badges.append('<b class="truth-badge">GROUND-TRUTH MATCH</b>')
                     st.markdown(
                         f'<div class="rank-heading"><span>RANK {item["rank"]}</span>{"".join(badges)}</div>',
                         unsafe_allow_html=True,
@@ -280,36 +263,18 @@ def retrieval():
                         unsafe_allow_html=True,
                     )
 
-        reveal_col, note_col = st.columns([1, 2], vertical_alignment="center")
-        with reveal_col:
-            st.button(
-                "Reveal Validation Ground Truth",
-                key="reveal_validation_ground_truth",
-                type="secondary",
-                width="stretch",
-                on_click=lambda: st.session_state.update(request_truth=True),
-            )
-        with note_col:
-            st.caption("Ground truth is hidden until you explicitly reveal it.")
-        if "truth" in st.session_state:
-            rank = st.session_state.truth.rank
-            if rank:
-                st.success(f"Same lesion retrieved at Rank {rank} of 5")
-            else:
-                st.info("The same lesion was not retrieved in the Top 5.")
-
-
 
 
 def _metric_value_html(label, target, decimals, suffix, interval, prefix=""):
     final = f"{prefix}{target:.{decimals}f}{suffix}"
+    interval_html = f'<span>95% CI · {escape(interval)}</span>' if interval else ""
     return (
         '<div class="metric">'
         f'<h4>{escape(label)}</h4>'
         f'<strong class="count-up" data-target="{target}" data-decimals="{decimals}" '
         f'data-prefix="{escape(prefix, quote=True)}" data-suffix="{escape(suffix, quote=True)}" '
         f'data-final="{escape(final, quote=True)}">{escape(final)}</strong>'
-        f'<span>95% CI · {escape(interval)}</span>'
+        f'{interval_html}'
         '</div>'
     )
 
@@ -366,10 +331,10 @@ def _evaluation_html(generation: int):
       <ol>
         <li>Choose the earlier-visit dermoscopic image as the query.</li>
         <li>DINOv2-small extracts 384 visual features per image.</li>
-        <li>L2 normalization scales each feature vector to unit length. The demo loads these precomputed vectors locally.</li>
+        <li>L2 normalization scales each feature vector to unit length. The research evaluation used these features.</li>
         <li>Compute cosine similarity by dot product against every eligible image from the same participant’s next visit. The frozen Validation manifest defines the gallery.</li>
-        <li>Compare the entire score vector with the saved Validation scores, then rank candidates in descending order with stable ties.</li>
-        <li>Display the five highest-ranked images for human review. Image bytes are checked against their recorded SHA-256 receipts before display.</li>
+        <li>In the retrospective evaluation, tied scores share credit across their possible ranks. Micro results weight queries equally. Participant-macro results weight participants equally.</li>
+        <li>The separate synthetic demo ranks nine textures by dot product, preserves gallery order for ties and displays five candidates for human review.</li>
       </ol>
       <p><b>Model provenance.</b> Meta AI’s DINOv2-small, from the facebook/dinov2-small repository, uses the Apache 2.0 model license. The pinned revision is <code>ed25f3a31f01632728cabb09d1542f84ab7b0056</code>.</p>
     </details>
@@ -386,7 +351,7 @@ def _evaluation_html(generation: int):
 def model_evaluation(generation: int):
     with st.container(key=f"evaluation-hero-{generation}"):
         st.title("Model Evaluation", anchor=False)
-        st.write("How often did the known lesion appear near the top of the next visit’s images?")
+        st.write("Research Validation results from the original study. The synthetic demo is excluded.")
     st.html(_evaluation_html(generation))
 
 def about_lesionlink(generation: int):
@@ -399,8 +364,8 @@ def about_lesionlink(generation: int):
 <section class="scroll-reveal"><h3>What the search contributes</h3><p>LesionLink compares visual features within one participant’s follow-up visit and brings five candidates forward for inspection. Dermatology researchers, clinicians reviewing serial images and teams studying lesion change may use the shortlist to organize their review.</p></section>
 <section class="scroll-reveal"><h3>Who interprets the match?</h3><p>A qualified human reviewer must interpret each candidate in clinical or research context. Different lesions may look alike. Trusting the first result without checking can lead a clinician to compare different lesions. The correct image can also fall outside the shortlist.</p></section>
 <section class="scroll-reveal"><h3>Scope of the evidence</h3><p>This prototype supports exploratory research retrieval. A similarity score cannot establish identity, detect cancer, classify malignancy or estimate disease probability. Prospective clinical validation, clinical deployment, clinical utility and improved patient outcomes have not been established.</p>
-<p>The reported subgroup comparisons did not establish a significant performance difference between the General and HighRisk cohorts.</p></section>
-<section class="scroll-reveal"><h3>People and privacy</h3><p>Patients’ images and metadata require protection. Cases have anonymous labels, and images are processed locally. Researchers should interpret a score as visual resemblance within the selected gallery.</p></section></article>
+</section>
+<section class="scroll-reveal"><h3>People and privacy</h3><p>Patients’ images and metadata require protection. Public Judge Mode uses computer-generated textures and performs retrieval locally. Researchers should interpret a score as visual resemblance within the selected gallery.</p></section></article>
 """,
             unsafe_allow_html=True,
         )
@@ -458,7 +423,11 @@ def _browser_runtime_html(config: dict) -> str:
   const raf = host.requestAnimationFrame.bind(host);
   const delay = ms => new Promise(resolve => host.setTimeout(resolve, ms));
   const ease = 'cubic-bezier(.22,1,.36,1)';
-  const motionOn = true; // Always enabled in the public-facing Research Demo.
+  if (host.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    host.__lesionlinkScrollGateManagerV14?.set(false);
+    host.__lesionlinkRuntimeDebugV14 = {status:'ready', section:cfg.section, motionEnabled:false};
+    return;
+  }
 
   // Streamlit may mount the image fullscreen button lazily on hover. Hide it
   // both immediately and when added later, preventing the black lightbox affordance.
@@ -1111,7 +1080,7 @@ def _browser_runtime_html(config: dict) -> str:
 
   const resultId = cfg.resultId || 'initial';
   const sequenceAlreadyCompleted = resultId !== 'initial' && state.completedSequences.has(resultId);
-  const shouldGate = cfg.section === 'Try Retrieval' && cfg.scrollGate && !sequenceAlreadyCompleted;
+  const shouldGate = cfg.section === 'Try Retrieval' && cfg.scrollGate && host.matchMedia('(min-width: 769px)').matches && !sequenceAlreadyCompleted;
   gate.set(shouldGate);
   host.__lesionlinkScrollGateDebugV14 = {enabled:gate.state.enabled, autoScrolling:gate.state.autoScrolling, stopTop:gate.measure(), mode:gate.state.autoScrolling ? 'locked-during-search-and-review' : (gate.state.enabled ? 'find-visible' : 'unlocked')};
 

@@ -1,31 +1,24 @@
 # LesionLink
 
-Patient specific retrieval of the same skin lesion across follow up visits.
+![LesionLink mark](assets/lesionlink-mark.svg)
 
-LesionLink is a research prototype for a practical review task: given a dermoscopic image from an earlier visit, find likely corresponding images from the participant's next visit. It is intended for hackathon judges, clinical researchers, and developers evaluating longitudinal image retrieval. It is not a skin cancer detector, diagnostic system, or substitute for clinical assessment.
+Patient-specific retrieval of the same skin lesion across follow-up visits.
+
+LesionLink is a research prototype for a practical review task: given a dermoscopic image from an earlier visit, rank likely corresponding images from the same participant's eligible later visit. It is intended for hackathon judges, clinical researchers, and developers evaluating longitudinal image retrieval. It is not a skin cancer detector, diagnostic system, or substitute for clinical assessment.
 
 ## What the demo does
 
-The Streamlit dashboard uses approved Validation cases. A reviewer:
-
-1. Chooses an anonymized Validation demo case.
-2. Views the earlier visit image (T).
-3. Selects **Find Similar Images**.
-4. Reviews five ranked candidate images from the same participant's eligible next visit (T+1).
-
-The dashboard shows visual similarity for review. The optional ground-truth control is hidden until the reviewer asks to reveal it. A rank or similarity score is not diagnostic confidence and does not prove lesion identity.
+Select one of three original synthetic textures and choose **Find Similar Images**. The dashboard encodes the selected texture locally and displays the five closest images from the original nine-image synthetic gallery. The public demo contains no clinical images, participant identifiers, answer mappings, or Ground Truth reveal control.
 
 ## Retrieval method
 
-The primary method uses the frozen DINOv2-small vision encoder. The published processor converts an RGB image to a 224 × 224 crop after resizing the short edge to 256 pixels, rescales and normalizes it with ImageNet statistics, and extracts the unit-normalized CLS feature. Query and gallery features are compared with cosine similarity, implemented as a dot product of the normalized vectors. Candidates are ranked with stable descending order.
+The research method uses the frozen DINOv2-small vision encoder. The processor resizes the short edge to 256 pixels, takes a 224 × 224 center crop, rescales and normalizes with ImageNet statistics, and extracts the unit-normalized CLS feature. Query and gallery features are compared with cosine similarity, implemented as a dot product of normalized vectors. Candidates are ranked with stable descending order.
 
-The service restricts each query to its participant-specific Validation gallery. At startup it validates the frozen manifest, receipts, feature coverage, gallery alignment, and saved score ledger. During a search it reads the selected query and gallery features, verifies the recomputed score vector against the saved Validation scores, and decodes only the images needed for the displayed Top-5. Image bytes are checked against their recorded SHA-256 receipts before display.
+The research protocol restricts each query to its participant-specific eligible next-visit gallery. Histogram and ORB are retained as comparison baselines. The public judge demo uses the same feature definition on synthetic textures and does not use research images or answer labels.
 
-Histogram and ORB are retained as comparison baselines. They use the same Validation query and gallery definitions.
+## Evaluation: retrospective Validation
 
-## Verified Validation results
-
-The frozen Validation run contains 2,135 queries from 47 contributing participants and 74,317 query-candidate comparisons. The following figures are recorded in `reports/baseline_execution_report.md` and `results/validation_metrics.csv`:
+The frozen retrospective Validation run contains 2,135 queries from 47 contributing participants and 74,317 query-candidate comparisons. The following figures are recorded in the frozen project evaluation artifacts:
 
 | Method | Recall@1 | Recall@5 | MRR |
 |---|---:|---:|---:|
@@ -34,51 +27,50 @@ The frozen Validation run contains 2,135 queries from 47 contributing participan
 | Histogram, micro | 37.8% | 68.6% | 0.5183 |
 | ORB, micro | 11.7% | 35.5% | 0.2462 |
 
-The selected DINOv2 configuration's participant-macro MRR gain over Histogram is 0.17596, with a 95% participant-bootstrap interval of 0.14088 to 0.21334. Validation thresholds were fitted on Validation negatives; the DINOv2 threshold is 0.94289911. These are retrieval measures, not clinical outcomes.
+The participant-macro MRR gain for DINOv2-small over Histogram was 0.17596, with a 95% participant-bootstrap interval of 0.14088–0.21334. The DINOv2 threshold of 0.94289911 was fitted on Validation negatives and applies only to that retrospective protocol. These are retrieval metrics, not diagnostic accuracy or clinical outcome measures.
+
+The synthetic judge demo displays cosine similarity within its own nine-image gallery. Those synthetic scores are not clinical performance estimates.
 
 ## Independent Test status
 
-Do not treat the Independent Test figures currently present in older reports and CSVs as publication-ready verified results. The repository records a Test score hash and aggregate Test tables, but the original Test scoring provenance does not contain the recovery-script hash. The later model-selection evidence states that full held-out evaluation remained blocked by pixel availability and that no held-out ranking was used for model selection. These records cannot be combined into one verified claim.
+Independent Test verification remains unresolved because pixel availability and recovery provenance are incomplete. The model-selection record states that no held-out ranking was used for model selection. Historical Test score artifacts therefore do not establish a verified Independent Test result. This repository does not claim Independent Test performance or use those historical figures as evidence of generalisation.
 
-For a public submission, describe Independent Test evaluation as unresolved until the project owner reconciles the score artifacts and recovery provenance. The blocking evidence is recorded in `reports/model_selection_decision.md` and `reports/image_inventory_reconciliation.md`; the frozen selection record is `configs/validation_selection_phase11.json`. The score and provenance artifacts are retained at `data/manifests/test_phase11/test_scores.jsonl` and `data/manifests/test_phase11/test_score_provenance.json`, but they do not remove the documented pixel-availability block or the missing recovery-script hash. The dashboard labels those historical figures as held-out results and does not score Test cases.
+## Who benefits, and who could be harmed
+
+Potential beneficiaries include dermatologists and clinical researchers reviewing longitudinal dermoscopic image collections. LesionLink is intended to surface plausible candidate images for human review, not replace clinical judgment.
+
+Potential harms include false matches that draw attention to the wrong lesion, missed matches that hide a relevant image, automation bias from similarity scores, and delays or inappropriate decisions if a ranking is treated as proof. Image quality, acquisition conditions, visit spacing, lesion appearance, and gallery composition can change retrieval quality. Clinical images and participant data also require strict privacy and access controls.
+
+Every candidate requires human review. Do not use LesionLink to diagnose skin cancer or make treatment decisions.
+
+## What we would do with another month
+
+We would reconcile the Independent Test pixel inventory and recovery provenance, then run a pre-specified evaluation on a genuinely held-out cohort without using it for model selection. We would conduct a reader study with dermatology professionals, quantify false-match and missed-match costs, and assess performance across acquisition conditions and sites. We would also conduct structured customer discovery, test workflow integration, and complete accessibility and logo scalability reviews. Any prospective or clinical deployment would require appropriate governance, privacy review, and clinical oversight.
 
 ## Run locally
 
-The dashboard is local-only at runtime. It does not make outbound network calls. Clinical images, manifests, receipts, feature caches, and model weights must already be available through the approved local setup; they are not public demo assets.
+From the root of a prepared Windows checkout with Python 3.14, run **Start-Judge.ps1** in PowerShell. Open the loopback URL printed by Streamlit. Select a texture and choose **Find Similar Images**. The app returns five candidates. All candidates require human review.
 
-Set `LESIONLINK_RUNTIME_ROOT` to the path of a dedicated, independently approved private Validation-only runtime bundle. The bundle must follow `lesionlink-validation-bundle-v1` and contain only its approved Validation manifest, receipts, score ledger, images, and feature files. It must not point to the full original project or a mixed Validation/Test directory. No private runtime assets are included in this public copy or GitHub.
+For a fresh Windows checkout, create the environment, install the pinned dependencies, and download the exact model files once:
 
-Set `LESIONLINK_RUNTIME_DESCRIPTOR_SHA256` to the independently supplied SHA-256 of that bundle's `bundle.json`. The loader hashes `bundle.json` before parsing it and rejects missing, malformed, or mismatched values. The expected hash must come from the approved bundle verification process; a hash stored inside `bundle.json` is not trusted.
+~~~powershell
+python -m venv .judge-venv
+.\.judge-venv\Scripts\python.exe -m pip install -r requirements-judge.txt
+.\.judge-venv\Scripts\python.exe prepare_judge_model.py
+.\Start-Judge.ps1
+~~~
 
-### Runtime loader security status
+The model preparation script downloads only the three required files from the pinned DINOv2-small revision and verifies their SHA-256 hashes. The dashboard launcher then disables model downloads and runs locally. See [deployment instructions](DEPLOYMENT.md), [dependency pins](requirements-judge.txt), and the [dashboard guide](dashboard/README.md). No public trial URL has been verified.
 
-The current synthetic security coverage includes 15 passed tests and Python-level file-access instrumentation. Three filesystem-link cases remain skipped or unverified: file symlink creation was unavailable, directory symlink creation was unavailable, and Windows junction metadata was not fully confirmed. The junction escape behavior itself passed; file and directory symlink tests were not run, and Windows reparse-point metadata was not confirmed. OS-level filesystem isolation is not fully verified, and these results do not constitute a formal security guarantee.
+## Architecture and troubleshooting
 
-Running the Dashboard requires a separate private Validation-only runtime bundle. Its `bundle.json` descriptor hash must come from an independent approval process. No private runtime assets are included in GitHub.
+The [generator](build_public_demo.py) creates three query textures and nine gallery textures from equations and seeded noise. The [loader](dashboard/public_runtime.py) checks the descriptor, image hashes, and nine synthetic vectors. The [retrieval service](dashboard/retrieval_service.py) encodes the selected query and ranks all nine candidates. The [dashboard](dashboard/app.py) keeps each browser session's results separate.
 
-`dashboard/app.py` imports Streamlit and the local `retrieval_service.py`. The service imports NumPy and Pillow. `requirements-dashboard.txt` pins Streamlit only; it does not install those research-environment libraries. The repository records Streamlit 1.68.0 in `requirements-dashboard.txt`, and NumPy 2.5.4 plus Pillow 13.0.0 in `requirements.txt` and `configs/validation_selection_phase11.json`.
+If bundle verification fails, check that the complete public_demo directory and the launcher's fingerprint belong to the same release. If the encoder is unavailable, run [prepare_judge_model.py](prepare_judge_model.py) and check the three local model files against the hashes in the loader. Restart after restoring approved files. The [public tests](tests/test_public_judge.py) exercise these failure paths and independently check synthetic rankings.
 
-From the repository root on Windows PowerShell, install those dashboard dependencies explicitly:
+## AI-tool disclosure
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install numpy==2.5.4 Pillow==13.0.0
-python -m pip install -r requirements-dashboard.txt
-$env:STREAMLIT_BROWSER_GATHER_USAGE_STATS="false"
-$env:STREAMLIT_SERVER_FILE_WATCHER_TYPE="none"
-streamlit run dashboard/app.py --server.address 127.0.0.1 --server.port 8501 --server.headless true
-```
-
-Open `http://127.0.0.1:8501`. Use Python `>=3.12`; the dashboard was recorded on Python 3.14 on Windows, and NumPy 2.5.4 requires Python >=3.12. Pillow 13.0.0 requires Python >=3.11. The ML and evaluation environment is separate: `requirements.txt` and `configs/validation_runtime_requirements.txt` contain the model, PyTorch, Transformers, OpenCV, and evaluation pins. Those files describe the research environment and are not required by the dashboard service after approved local features and images are present. Do not replace protected ML packages to install Streamlit.
-
-## Validation reproducibility boundary
-
-This public source copy does not include the Validation scripts, clinical images, manifests, receipts, feature caches, embeddings, or model weights. Reproducing the Validation run requires the project owner’s approved private runtime bundle and the separate ML/evaluation environment. The Dashboard itself only reuses approved precomputed Validation artifacts and does not run Test evaluation.
-
-The frozen Validation manifest SHA-256 is
-
-`b68d6cd78a02632629e3247c0b364a17d7bca33d08634f4344ee33b4932810f8`. The dashboard reuses this Validation ledger and does not run Test evaluation.
+ChatGPT (OpenAI) and OpenAI Codex assisted with project planning, coding, debugging, and documentation. Reported research metrics come from the project's frozen evaluation artifacts, not AI-generated estimates.
 
 ## Attribution and licences
 
@@ -88,7 +80,7 @@ Dataset article: Ghahari et al. (2025), *Scientific Data* 12, 1602, DOI [10.1038
 
 Model: Meta AI, [DINOv2-small](https://huggingface.co/facebook/dinov2-small), revision `ed25f3a31f01632728cabb09d1542f84ab7b0056`, Apache-2.0. Recorded checkpoint SHA-256: `ae1e99fcefd534ed978cdeb8326f08030c96e28a7b81ffcbc98a857c84d14be1`.
 
-LesionLink source code and evaluation scripts are part of this repository. Keep the UQ dataset citation and the model attribution with any public derivative or research output.
+The public release contains the synthetic demo and its verification tests. Keep the UQ dataset citation and the model attribution with any public derivative or research output.
 
 ## Limitations and safety
 
@@ -97,6 +89,6 @@ LesionLink source code and evaluation scripts are part of this repository. Keep 
 - Image quality, acquisition conditions, visit spacing, lesion appearance, and gallery composition can change retrieval quality.
 - False matches and missed matches are expected failure modes.
 - Participant-restricted galleries reduce cross-person confusion in this protocol but do not solve identity or clinical risk in other settings.
-- All candidates require human review. Do not use LesionLink to diagnose skin cancer or to make treatment decisions.
-
-Do not publish clinical images, participant identifiers, raw manifests, absolute paths, image receipts, feature caches, or model weights in a public repository. Confirm the dataset acknowledgement terms and resolve the Independent Test provenance discrepancy before submission.
+- The public demo uses synthetic textures and cannot demonstrate clinical effectiveness.
+- Do not publish clinical images, participant identifiers, raw manifests, absolute paths, image receipts, feature caches, or model weights in a public repository.
+- Confirm dataset acknowledgement terms and resolve the Independent Test provenance discrepancy before making any held-out performance claim.

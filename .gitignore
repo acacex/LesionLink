@@ -1,0 +1,19 @@
+.judge-venv/
+.judge-model/
+.judge-browser/
+__pycache__/
+*.pyc
+
+# Internal release preparation; do not publish audit paths or private operational notes.
+FINAL_READINESS_REPORT/
+DEVPOST_SUBMISSION_DRAFT.md
+FINAL_RELEASE_STATUS_2026-12-06.md
+DASHBOARD_VISUAL_INTEGRITY.md
+GITHUB_RELEASE_CONSISTENCY.md
+GIT_HISTORY_SECURITY_AUDIT.md
+JUDGE_USER_EXPERIENCE.md
+PUBLIC_DEMO_READINESS.md
+RELEASE_APPROVAL_CHECKLIST.md
+REMAINING_BLOCKERS.md
+SIX_AWARD_READINESS.md
+TEST_RESULTS.md
