@@ -1,6 +1,6 @@
-# Public Judge Mode verification — 6 December 2026
+# Historical Public Judge Mode verification snapshot — 6 December 2026
 
-Local Windows release checkout, main based on rewritten commit 6369cab0edb4f11ff97a6ffc9e5b9b2513bcb4e2, with release-candidate changes uncommitted. Testing used loopback only.
+**Evidence age and scope:** This is a historical local verification record from a release-candidate checkout, not a fresh test of the current `main` commit (`086d539db51dcb3f78c983b7773f7a36aa5da477`). At the time of testing, the checkout was based on rewritten commit `6369cab0edb4f11ff97a6ffc9e5b9b2513bcb4e2` and contained release-candidate changes that were uncommitted. Testing used loopback only. Results below must not be represented as a current-commit CI run or a fresh-install verification.
 
 | Check | Observed result |
 |---|---|
@@ -35,13 +35,13 @@ The prepared Windows environment uses NumPy 2.5.5. The pre-existing dashboard re
 
 ### Finalization checks — 6 December 2026
 
-- **PASSED** full offline suite rerun: 26 tests, 23 passed, 0 failed, 3 skipped, 69.354 seconds. The three skips remain file-symlink creation, directory-symlink creation, and junction creation. The real synthetic search and ranking tests passed.
-- **PASSED** \`git -c core.whitespace=cr-at-eol diff --check\` after normalizing README line endings.
-- **PASSED** \`prepare_judge_model.py\` existing-file verification for all three pinned DINOv2-small files. The local model hashes matched the loader's pinned hashes. A fresh network download and fresh dependency installation remain untested.
-- **PASSED** README contains the Evaluation, who benefits / who could be harmed, another-month plan, and AI-tool disclosure sections required by the event description.
-- **ADDED** reproducible one-time model preparation helper, SVG exports of the existing dashboard link mark and wordmark, and a local Devpost description draft. The draft and internal release audit reports are excluded by .gitignore.
-- **ADDED** a seven-slide presentation draft. It is a working draft, not an official submission; owner review is required.
-- The local branch was safely aligned to the rewritten GitHub main because the old and new commit tree IDs were identical. The release-candidate working-tree changes were preserved.
-- A local release commit was created as fa833fd39f8317ef1bf0fd6ad2653c88daac52ff, parented to rewritten main. No content push, deploy, tunnel, or Devpost submission was made.
+- **Historical result (6 December 2026; not rerun on current `main`)** full offline suite: 26 tests, 23 passed, 0 failed, 3 skipped, 69.354 seconds. The three skips were file-symlink creation, directory-symlink creation, and junction creation. The real synthetic search and ranking tests passed.
+- **Historical result (6 December 2026)** the whitespace diff check passed after normalizing README line endings.
+- **Historical result (6 December 2026)** existing-file verification passed for all three pinned DINOv2-small files; local model hashes matched the loader's pinned hashes. A fresh network download and fresh dependency installation remain untested.
+- **Historical result (6 December 2026)** README contained the Evaluation, who benefits / who could be harmed, another-month plan, and AI-tool disclosure sections required by the event description.
+- **Historical release-candidate note (6 December 2026)** a model preparation helper, SVG exports, and a local Devpost description draft were recorded at that time. The draft and internal release audit reports were excluded by `.gitignore`.
+- **Historical release-candidate note (6 December 2026)** a seven-slide presentation draft was recorded as a working draft at that time; this line is not a statement about the current owner-approved presentation.
+- The local branch was reported as aligned to the rewritten GitHub main at that time, and release-candidate working-tree changes were preserved.
+- A local release commit was reported as `fa833fd39f8317ef1bf0fd6ad2653c88daac52ff`, parented to rewritten main. No content push, deploy, tunnel, or Devpost submission was made at that time.
 
 Remaining release gates: owner approval to publish the exact candidate content; external judge access or owner-provided video of at least 60 seconds; confirmation of student eligibility; fresh-install and external access testing; Windows account isolation; Docker remains untested; Independent Test remains unresolved; customer discovery evidence is not available; logo scalability and formal accessibility review remain unverified.
