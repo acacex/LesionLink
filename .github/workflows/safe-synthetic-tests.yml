@@ -18,6 +18,11 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v6
 
+      - name: Preserve pinned bundle bytes on Windows
+        run: |
+          git config core.autocrlf false
+          git checkout -- public_demo/bundle.json
+
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
