@@ -4,7 +4,7 @@
 
 ## Automated Windows CI — current main release
 
-**Verified 6 December 2026:** GitHub Actions run [47637623016](https://github.com/acacex/LesionLink/actions/runs/47637623016) on PR #2 commit `a3f4f1c902b77ebf701068dd734499b296957f73` completed successfully on Windows Server 2025 with Python 3.14.10. It ran 25 tests: **24 passed, 0 failed, 1 skipped** (1.703 seconds). The skipped check was the directory-junction escape test because the portable test runner explicitly does not attempt Windows `mklink` junction creation. The push-triggered run on the merged main commit is being used as a post-merge confirmation and will be recorded separately once complete.
+**Verified 6 December 2026:** GitHub Actions run [47637623016](https://github.com/acacex/LesionLink/actions/runs/47637623016) on PR #2 commit `a3f4f1c902b77ebf701068dd734499b296957f73` completed successfully on Windows Server 2025 with Python 3.14.10. It ran 25 tests: **24 passed, 0 failed, 1 skipped** (1.703 seconds). The skipped check was the directory-junction escape test because the portable test runner explicitly does not attempt Windows `mklink` junction creation. Post-merge confirmation: GitHub Actions run [47638164906](https://github.com/acacex/LesionLink/actions/runs/47638164906) on merged `main` commit `7ffd3efb0836dc2f186277ded46225e6b573a4f3` also completed successfully with the same result: 25 tests, 24 passed, 0 failed, 1 skipped (1.030 seconds).
 
 The workflow installs only `requirements-dashboard.txt`, uses read-only repository permissions, and runs the offline synthetic test subset. It explicitly excludes the two tests that require pretrained DINOv2 weights (`test_real_rankings` and `test_no_research_reads_during_real_search`). **No model weights or clinical data were loaded.**
 
