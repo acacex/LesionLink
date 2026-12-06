@@ -36,8 +36,8 @@ The prepared Windows environment uses NumPy 2.5.5. The pre-existing dashboard re
 ### Finalization checks — 6 December 2026
 
 - **Historical result (6 December 2026; not rerun on current `main`)** full offline suite: 26 tests, 23 passed, 0 failed, 3 skipped, 69.354 seconds. The three skips were file-symlink creation, directory-symlink creation, and junction creation. The real synthetic search and ranking tests passed.
-- **PASSED** \`git -c core.whitespace=cr-at-eol diff --check\` after normalizing README line endings.
-- **PASSED** \`prepare_judge_model.py\` existing-file verification for all three pinned DINOv2-small files. The local model hashes matched the loader's pinned hashes. A fresh network download and fresh dependency installation remain untested.
+- **Historical result (6 December 2026)** the whitespace diff check passed after normalizing README line endings.
+- **Historical result (6 December 2026)** existing-file verification passed for all three pinned DINOv2-small files; local model hashes matched the loader's pinned hashes. A fresh network download and fresh dependency installation remain untested.
 - **Historical result (6 December 2026)** README contained the Evaluation, who benefits / who could be harmed, another-month plan, and AI-tool disclosure sections required by the event description.
 - **Historical release-candidate note (6 December 2026)** a model preparation helper, SVG exports, and a local Devpost description draft were recorded at that time. The draft and internal release audit reports were excluded by `.gitignore`.
 - **Historical release-candidate note (6 December 2026)** a seven-slide presentation draft was recorded as a working draft at that time; this line is not a statement about the current owner-approved presentation.
