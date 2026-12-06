@@ -1,6 +1,6 @@
 # Historical Public Judge Mode verification snapshot — 6 December 2026
 
-**Evidence age and scope:** This is a historical local verification record from a release-candidate checkout, not a fresh test of the current `main` commit (`086d539db51dcb3f78c983b7773f7a36aa5da477`). At the time of testing, the checkout was based on rewritten commit `6369cab0edb4f11ff97a6ffc9e5b9b2513bcb4e2` and contained release-candidate changes that were uncommitted. Testing used loopback only. Results below must not be represented as a current-commit CI run or a fresh-install verification.
+**Evidence age and scope:** This is a historical local verification record from a release-candidate checkout, not a fresh test of the current `main` commit. The `main` SHA cited in the original snapshot was `086d539db51dcb3f78c983b7773f7a36aa5da477`; `main` has since advanced through documentation and CI changes. At the time of testing, the checkout was based on rewritten commit `6369cab0edb4f11ff97a6ffc9e5b9b2513bcb4e2` and contained release-candidate changes that were uncommitted. Testing used loopback only. Results below must not be represented as a current-commit browser/model run or a fresh-install verification. The separate current synthetic CI result is recorded in [software test results](software_test_results.md).
 
 | Check | Observed result |
 |---|---|
