@@ -20,6 +20,8 @@ The project documents a retrospective Validation protocol using retrieval measur
 
 The frozen evaluation outputs and evaluator needed to reproduce the documented clinical figures were not available in the permitted public staging files. This review did not access the protected research workspace. Therefore this README intentionally reports no numerical clinical-performance results. A synthetic demo test verifies only the synthetic retrieval path; it does not validate the clinical method or establish a clinical result. See [Evaluation evidence status](reports/evaluation_evidence_status.md) for the public verification limits.
 
+**Software verification (not clinical evaluation):** the safe offline synthetic test subset ran 25 tests: 22 passed, 0 failed, and 3 were skipped because the environment did not permit the required symlink/junction setup. Two tests requiring real pretrained DINOv2 weights were excluded, and no model weights were loaded in this run. These checks cover synthetic bundle validation, reproducibility, public-surface constraints, failure handling, and runtime-loader confinement; they do not measure clinical retrieval performance. See [test results](TEST_RESULTS.md) for scope and limitations.
+
 ## Independent Test status
 
 Independent Test verification remains unresolved in the project documentation because pixel availability and recovery provenance are incomplete. This README does not claim Independent Test performance or generalisation.
@@ -61,7 +63,7 @@ If bundle verification fails, check that the complete public_demo directory and 
 
 ## AI-tool disclosure
 
-ChatGPT (OpenAI) and OpenAI Codex assisted with project planning, coding, debugging, and documentation. Reported research metrics come from the project's frozen evaluation artifacts, not AI-generated estimates.
+ChatGPT (OpenAI) and OpenAI Codex assisted with project planning, coding, debugging, and documentation. This public release makes no numerical clinical-performance claim: the frozen evaluator and outputs required to independently reproduce historical Validation figures were not available in the permitted release evidence.
 
 ## Attribution and licences
 

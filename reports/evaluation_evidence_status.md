@@ -8,4 +8,8 @@ Independent Test verification remains unresolved because image availability and 
 
 The public synthetic demo uses generated textures and a separate nine-image gallery. Its tests verify synthetic software behavior only; they do not validate the clinical retrieval method or establish clinical performance.
 
+## Software verification (not clinical evaluation)
+
+The safe offline synthetic test subset ran 25 tests: 22 passed, 0 failed, and 3 skipped because the environment did not support the required file symlink, directory symlink, or junction setup. Two tests requiring real pretrained DINOv2 weights were excluded; no model weights were loaded. The executed tests cover synthetic bundle/schema checks, generated-texture reproducibility, public-surface constraints, missing-model failure behavior, the UI regression guard against unverified clinical figures, and validation-loader confinement against temporary synthetic fixtures. These results describe software checks only and must not be interpreted as clinical retrieval performance. See [TEST_RESULTS.md](../TEST_RESULTS.md) for the detailed scope.
+
 Before publishing clinical performance numbers, the team must provide a sanitized evaluator, frozen split identity, query/participant/candidate denominators, positive-match definition, aggregation formulas, baseline parity, confidence-interval method and seed, and independently reproducible outputs. Independent Test claims additionally require resolved image availability and recovery provenance.
