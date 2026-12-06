@@ -10,6 +10,12 @@ LesionLink is a research prototype for a practical review task: given a dermosco
 
 Select one of three original synthetic textures and choose **Find Similar Images**. The dashboard encodes the selected texture locally and displays the five closest images from the original nine-image synthetic gallery. The public demo contains no clinical images, participant identifiers, answer mappings, or Ground Truth reveal control.
 
+## Clinical workflow context
+
+Sequential digital dermoscopy compares successive images of a skin lesion across follow-up visits. The DICOM dermoscopy supplement describes a longitudinal tracking workflow using persistent lesion labels and time-point information. Published work on longitudinal lesion correspondence also identifies matching lesions across scans as a distinct technical challenge. LesionLink focuses on the narrower retrieval subtask: shortlisting visually similar candidates for human review, not diagnosing cancer or determining whether a lesion has changed.
+
+References: [DICOM Supplement 212 — Dermoscopy, longitudinal lesion tracking](https://dicom.nema.org/medical/dicom/Final/sup221_ft_dermoscopy.pdf) · [Huang et al. (2023), Skin Lesion Correspondence Localization in Total Body Photography](https://pubmed.ncbi.nlm.nih.gov/37576124/) · [Huang et al. (2026), Revisiting Lesion Tracking in 3D Total Body Photography](https://pubmed.ncbi.nlm.nih.gov/41650794/).
+
 ## Retrieval method
 
 The project documentation describes a frozen DINOv2-small vision encoder. It specifies resizing the short edge to 256 pixels, a 224 × 224 center crop, ImageNet normalization, and a unit-normalized CLS feature. Query/gallery cosine similarity is described as a dot product of normalized vectors with stable descending ranking. The documented research protocol restricts each query to its participant-specific eligible next-visit gallery and names Histogram and ORB as comparison baselines. These research-pipeline details were not independently confirmed against protected inputs or a clinical run in this review. The permitted public demo code and synthetic tests verify only the separate synthetic path.
