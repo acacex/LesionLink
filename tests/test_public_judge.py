@@ -147,3 +147,14 @@ class PublicJudgeTests(unittest.TestCase):
             source = (ROOT / "dashboard" / name).read_text(encoding="utf8").lower()
             for forbidden in ("request_truth", "reveal_ground_truth", "positive_index", "validation_runtime_loader"):
                 self.assertNotIn(forbidden, source)
+
+    def test_public_ui_withholds_unverified_clinical_metrics(self):
+        source = (ROOT / "dashboard" / "app.py").read_text(encoding="utf8")
+        for value in (
+            "63.5", "86.2", "0.7342", "73.3", "92.7", "0.8159",
+            "2,135", "74,317", "0.17596", "0.94289911",
+            "72.25", "92.40", "0.8098", "66.02", "42.87", "12.27",
+        ):
+            self.assertNotIn(value, source)
+        self.assertIn("No numerical clinical-performance result is displayed.", source)
+        self.assertIn("were not available in the permitted public staging files", source)

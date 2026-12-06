@@ -12,28 +12,17 @@ Select one of three original synthetic textures and choose **Find Similar Images
 
 ## Retrieval method
 
-The research method uses the frozen DINOv2-small vision encoder. The processor resizes the short edge to 256 pixels, takes a 224 × 224 center crop, rescales and normalizes with ImageNet statistics, and extracts the unit-normalized CLS feature. Query and gallery features are compared with cosine similarity, implemented as a dot product of normalized vectors. Candidates are ranked with stable descending order.
+The project documentation describes a frozen DINOv2-small vision encoder. It specifies resizing the short edge to 256 pixels, a 224 Ã— 224 center crop, ImageNet normalization, and a unit-normalized CLS feature. Query/gallery cosine similarity is described as a dot product of normalized vectors with stable descending ranking. The documented research protocol restricts each query to its participant-specific eligible next-visit gallery and names Histogram and ORB as comparison baselines. These research-pipeline details were not independently confirmed against protected inputs or a clinical run in this review. The permitted public demo code and synthetic tests verify only the separate synthetic path.
 
-The research protocol restricts each query to its participant-specific eligible next-visit gallery. Histogram and ORB are retained as comparison baselines. The public judge demo uses the same feature definition on synthetic textures and does not use research images or answer labels.
+## Evaluation and evidence status
 
-## Evaluation: retrospective Validation
+The project documents a retrospective Validation protocol using retrieval measures such as Recall@1, Recall@5, and mean reciprocal rank (MRR), with Histogram and ORB comparisons. Recall@k asks whether the expected candidate appears within the first k ranked results; MRR summarizes the reciprocal rank of the expected candidate. The exact cohort inclusion rules, denominator handling, participant aggregation, and confidence-interval implementation have not been independently checked in this release review.
 
-The frozen retrospective Validation run contains 2,135 queries from 47 contributing participants and 74,317 query-candidate comparisons. The following figures are recorded in the frozen project evaluation artifacts:
-
-| Method | Recall@1 | Recall@5 | MRR |
-|---|---:|---:|---:|
-| DINOv2-small, micro | 63.5% | 86.2% | 0.7342 |
-| DINOv2-small, participant macro | 73.3% | 92.7% | 0.8159 |
-| Histogram, micro | 37.8% | 68.6% | 0.5183 |
-| ORB, micro | 11.7% | 35.5% | 0.2462 |
-
-The participant-macro MRR gain for DINOv2-small over Histogram was 0.17596, with a 95% participant-bootstrap interval of 0.14088–0.21334. The DINOv2 threshold of 0.94289911 was fitted on Validation negatives and applies only to that retrospective protocol. These are retrieval metrics, not diagnostic accuracy or clinical outcome measures.
-
-The synthetic judge demo displays cosine similarity within its own nine-image gallery. Those synthetic scores are not clinical performance estimates.
+The frozen evaluation outputs and evaluator needed to reproduce the documented clinical figures were not available in the permitted public staging files. This review did not access the protected research workspace. Therefore this README intentionally reports no numerical clinical-performance results. A synthetic demo test verifies only the synthetic retrieval path; it does not validate the clinical method or establish a clinical result. See [Evaluation evidence status](reports/evaluation_evidence_status.md) for the public verification limits.
 
 ## Independent Test status
 
-Independent Test verification remains unresolved because pixel availability and recovery provenance are incomplete. The model-selection record states that no held-out ranking was used for model selection. Historical Test score artifacts therefore do not establish a verified Independent Test result. This repository does not claim Independent Test performance or use those historical figures as evidence of generalisation.
+Independent Test verification remains unresolved in the project documentation because pixel availability and recovery provenance are incomplete. This README does not claim Independent Test performance or generalisation.
 
 ## Who benefits, and who could be harmed
 
@@ -61,6 +50,8 @@ python -m venv .judge-venv
 ~~~
 
 The model preparation script downloads only the three required files from the pinned DINOv2-small revision and verifies their SHA-256 hashes. The dashboard launcher then disables model downloads and runs locally. See [deployment instructions](DEPLOYMENT.md), [dependency pins](requirements-judge.txt), and the [dashboard guide](dashboard/README.md). No public trial URL has been verified.
+
+The documented commands are for a prepared Windows setup. A clean dependency installation and fresh model download were not performed in the final readiness review.
 
 ## Architecture and troubleshooting
 

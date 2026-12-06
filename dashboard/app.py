@@ -265,93 +265,43 @@ def retrieval():
 
 
 
-def _metric_value_html(label, target, decimals, suffix, interval, prefix=""):
-    final = f"{prefix}{target:.{decimals}f}{suffix}"
-    interval_html = f'<span>95% CI · {escape(interval)}</span>' if interval else ""
-    return (
-        '<div class="metric">'
-        f'<h4>{escape(label)}</h4>'
-        f'<strong class="count-up" data-target="{target}" data-decimals="{decimals}" '
-        f'data-prefix="{escape(prefix, quote=True)}" data-suffix="{escape(suffix, quote=True)}" '
-        f'data-final="{escape(final, quote=True)}">{escape(final)}</strong>'
-        f'{interval_html}'
-        '</div>'
-    )
-
-
-def _metric_group_html(title, explanation, metrics, panel_class):
-    cards = "".join(
-        _metric_value_html(name, target, decimals, suffix, interval, prefix)
-        for name, target, decimals, suffix, interval, prefix in metrics
-    )
-    return (
-        f'<section class="metric-group eval-panel scroll-reveal {panel_class}">'
-        f'<h3>{escape(title)}</h3>'
-        f'<p>{escape(explanation)}</p>'
-        f'<div class="metric-row">{cards}</div>'
-        '</section>'
-    )
-
-
 def _evaluation_html(generation: int):
-    micro = [
-        ("Recall@1", 63.5, 1, "%", "", ""),
-        ("Recall@5", 86.2, 1, "%", "", ""),
-        ("MRR", 0.7342, 4, "", "", ""),
-    ]
-    macro = [
-        ("Recall@1", 73.3, 1, "%", "", ""),
-        ("Recall@5", 92.7, 1, "%", "", ""),
-        ("MRR", 0.8159, 4, "", "", ""),
-    ]
     protocol = """
     <div class="protocol eval-panel scroll-reveal">
-      <section><h3>Validation — Model Selection</h3><p>Verified Validation results from 47 contributing participants, 2,135 queries and 74,317 query-candidate comparisons.</p></section>
-      <section><h3>Independent Test</h3><p>Independent Test verification is currently blocked. Historical Test metrics are not publication-verified and are therefore not presented as verified results.</p></section>
+      <section><h3>Retrospective Validation</h3><p>Project documentation describes a retrospective retrieval evaluation. The frozen evaluator and outputs needed to independently reproduce its results were not available in the permitted public staging files. Numerical performance claims are withheld.</p></section>
+      <section><h3>Independent Test</h3><p>Verification remains unresolved because image availability and recovery provenance are incomplete in the available project documentation. No Independent Test result is presented.</p></section>
     </div>
     """
-    micro_html = _metric_group_html(
-        "Validation — Micro Metrics",
-        "DINOv2-small · Each query counts equally.", micro, "micro-panel"
-    )
-    macro_html = _metric_group_html(
-        "Validation — Participant Macro Metrics",
-        "DINOv2-small · Average within each participant first, then give each participant equal weight.",
-        macro, "macro-panel"
-    )
-    explanation = (
-        '<p class="evaluation-explanation eval-panel scroll-reveal">Recall@1 counts queries with the recorded match first. '
-        'Recall@5 counts those with the match anywhere in the first five. Mean reciprocal rank (MRR) '
-        'averages one divided by the match’s rank. Confidence intervals are not displayed here because only the verified '
-        'Validation point estimates are included in this public release.</p>'
-    )
+    measures = """
+    <section class="metric-group eval-panel scroll-reveal">
+      <h3>Measures documented</h3>
+      <p>Project materials name Recall@1, Recall@5, and mean reciprocal rank (MRR), with Histogram and ORB comparisons. Exact denominators, participant aggregation, confidence-interval implementation, and baseline parity have not been independently reproduced in this review. No numerical clinical-performance result is displayed.</p>
+    </section>
+    """
     methodology = """
     <details class="methodology eval-panel scroll-reveal">
-      <summary>Methodology &amp; Reproducibility</summary>
+      <summary>Documented Method &amp; Reproducibility Limits</summary>
       <ol>
-        <li>Choose the earlier-visit dermoscopic image as the query.</li>
-        <li>DINOv2-small extracts 384 visual features per image.</li>
-        <li>L2 normalization scales each feature vector to unit length. The research evaluation used these features.</li>
-        <li>Compute cosine similarity by dot product against every eligible image from the same participant’s next visit. The frozen Validation manifest defines the gallery.</li>
-        <li>In the retrospective evaluation, tied scores share credit across their possible ranks. Micro results weight queries equally. Participant-macro results weight participants equally.</li>
-        <li>The separate synthetic demo ranks nine textures by dot product, preserves gallery order for ties and displays five candidates for human review.</li>
+        <li>Project documentation describes an earlier-visit image as the query and a participant-specific eligible next-visit gallery.</li>
+        <li>It describes DINOv2-small features, a 384-dimensional unit-normalized representation, cosine similarity by dot product, and stable Top-5 ranking.</li>
+        <li>Those research-pipeline details were not independently checked against protected inputs or a clinical run in this review.</li>
+        <li>The separate public demo uses generated synthetic textures. Its offline tests verify synthetic bundle and ranking-related code paths; they do not establish clinical performance.</li>
+        <li>Frozen clinical evaluation outputs and the evaluator are required before numeric results, aggregation details, or confidence intervals can be confirmed.</li>
       </ol>
       <p><b>Model provenance.</b> Meta AI’s DINOv2-small, from the facebook/dinov2-small repository, uses the Apache 2.0 model license. The pinned revision is <code>ed25f3a31f01632728cabb09d1542f84ab7b0056</code>.</p>
     </details>
     """
     return f"""<div id="lesionlink-eval-{generation}" class="evaluation-dashboard">
       {protocol}
-      {micro_html}
-      {macro_html}
-      {explanation}
+      {measures}
       {methodology}
     </div>
     """
 
 def model_evaluation(generation: int):
     with st.container(key=f"evaluation-hero-{generation}"):
-        st.title("Model Evaluation", anchor=False)
-        st.write("Research Validation results from the original study. The synthetic demo is excluded.")
+        st.title("Evaluation Evidence & Limits", anchor=False)
+        st.write("Documented retrieval method; clinical performance figures are withheld pending reproducible evidence.")
     st.html(_evaluation_html(generation))
 
 def about_lesionlink(generation: int):
